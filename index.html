@@ -6,203 +6,258 @@
 <title>リハビリテーション医学 国試対策まとめテキスト（赤シート対応）</title>
 <style>
 :root {
-  --navy: #1B365D;
-  --navy-mid: #2B4C7E;
-  --red: #CC0000;
-  --red-mask: #DC2626;
-  --blue: #1D4ED8;
-  --green: #15803D;
+  --orange-deep: #C2410C;
+  --orange-main: #EA580C;
+  --orange-mid: #F97316;
+  --orange-soft: #FB923C;
+  --orange-pale: #FFF7ED;
+  --orange-peach: #FFEDD5;
+  --orange-border: #FED7AA;
+  --red: #FF1F1F;          /* R=255 の純粋な赤 → 赤い下敷き（multiply）で100%完全消去！ */
+  --red-mask: #E11D48;
   --amber: #B45309;
-  --bg: #F1F5F9;
+  --green: #15803D;
+  --bg: #FFFFFF;           /* 純白背景（R=255） */
   --card: #FFFFFF;
-  --text: #1F2937;
-  --muted: #64748B;
-  --border: #CBD5E1;
-  --header-h: 62px;
+  --text: #292524;         /* 温かみのあるウォームチャコール（赤い下敷き下で超くっきり！） */
+  --muted: #78716C;
+  --border: #F3E5D8;
+  --header-h: 64px;
   --sidebar-w: 278px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 18px); }
 body {
   margin: 0;
   font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.7;
+  line-height: 1.72;
   -webkit-font-smoothing: antialiased;
 }
 
-/* トップ固定ツールバー */
+/* トップ固定ツールバー（柔らかなオレンジグラデーション） */
 .topbar {
   position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
-  background: var(--navy); color: #FFF; z-index: 1000;
+  background: linear-gradient(125deg, #D9480F 0%, #F97316 52%, #FB923C 100%);
+  color: #FFF; z-index: 1000;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 14px; gap: 10px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.22);
+  padding: 0 16px; gap: 10px;
+  box-shadow: 0 4px 18px rgba(234, 88, 12, 0.22);
 }
 .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .menu-btn {
-  display: none; background: rgba(255,255,255,0.14); border: none; color: #FFF;
-  font-size: 20px; width: 38px; height: 38px; border-radius: 8px; cursor: pointer;
+  display: none; background: rgba(255,255,255,0.22); border: none; color: #FFF;
+  font-size: 20px; width: 38px; height: 38px; border-radius: 10px; cursor: pointer;
 }
-.brand { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand small { font-weight: 500; font-size: 11px; color: #CBD5E1; display: block; line-height: 1.1; }
+.brand { font-weight: 800; font-size: 15.5px; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand small { font-weight: 500; font-size: 11px; color: #FFEDD5; display: block; line-height: 1.15; }
 
 .topbar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
 .ctrl-btn {
-  border: none; border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 700;
+  border: none; border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 700;
   cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
   transition: transform .12s, background .15s, box-shadow .15s; white-space: nowrap;
 }
 .ctrl-btn:active { transform: scale(0.96); }
-.btn-redsheet { background: #EF4444; color: #FFF; box-shadow: 0 2px 8px rgba(239,68,68,.38); }
-.btn-redsheet.active { background: #FEF2F2; color: #B91C1C; box-shadow: 0 0 0 2.5px #EF4444; }
-.btn-film { background: rgba(255,255,255,0.16); color: #FFF; }
-.btn-film.active { background: #FCA5A5; color: #7F1D1D; }
-.btn-mode { background: rgba(255,255,255,0.16); color: #FFF; }
-.btn-mode.compact-on { background: #FDE68A; color: #78350F; }
-.btn-reset { background: rgba(255,255,255,0.12); color: #E2E8F0; font-size: 11.5px; padding: 6px 10px; }
+.btn-film {
+  background: #FFFFFF; color: #DC2626;
+  box-shadow: 0 2px 10px rgba(154, 52, 18, 0.2);
+}
+.btn-film.active {
+  background: #FEF2F2; color: #B91C1C;
+  box-shadow: 0 0 0 2.5px #FFFFFF, 0 4px 12px rgba(185, 28, 28, 0.3);
+}
+.btn-redsheet { background: rgba(255,255,255,0.22); color: #FFF; border: 1px solid rgba(255,255,255,0.35); }
+.btn-redsheet.active { background: #DC2626; color: #FFF; border-color: #FFF; box-shadow: 0 2px 10px rgba(185,28,28,.35); }
+.btn-mode { background: rgba(255,255,255,0.22); color: #FFF; border: 1px solid rgba(255,255,255,0.3); }
+.btn-mode.compact-on { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+.btn-reset { background: rgba(255,255,255,0.16); color: #FFF7ED; font-size: 11.5px; padding: 6px 10px; }
 .score-pill {
-  background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(110, 231, 183, 0.5);
-  color: #D1FAE5; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; white-space: nowrap;
 }
 
 /* レイアウト */
 .layout {
-  display: flex; padding-top: var(--header-h); min-height: 100vh;
+  display: flex; padding-top: var(--header-h); min-height: 100vh; background: #FFFFFF;
 }
 .sidebar {
   position: fixed; top: var(--header-h); left: 0; bottom: 0; width: var(--sidebar-w);
-  background: #FFFFFF; border-right: 1px solid var(--border);
-  overflow-y: auto; padding: 14px 12px 32px; z-index: 900;
+  background: #FFFFFF; border-right: 1px solid #FFEDD5;
+  overflow-y: auto; padding: 16px 12px 36px; z-index: 900;
   transition: transform .22s ease;
 }
-.sidebar-tools { margin-bottom: 12px; }
+.sidebar-tools { margin-bottom: 14px; }
 .search-input {
-  width: 100%; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 8px;
-  font-size: 13px; outline: none; margin-bottom: 8px;
+  width: 100%; padding: 9px 12px; border: 1.5px solid #FED7AA; border-radius: 10px;
+  font-size: 13px; outline: none; margin-bottom: 8px; background: #FFFDFB;
+  transition: border-color .15s, box-shadow .15s;
 }
-.search-input:focus { border-color: var(--blue); }
-.rank-filters { display: flex; gap: 4px; }
+.search-input:focus { border-color: var(--orange-mid); box-shadow: 0 0 0 3px rgba(249,115,22,0.14); }
+.rank-filters { display: flex; gap: 5px; }
 .rf-btn {
-  flex: 1; border: 1px solid var(--border); background: #F8FAFC; color: var(--text);
-  border-radius: 6px; padding: 5px 4px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  flex: 1; border: 1px solid #FED7AA; background: #FFFBF7; color: #7C2D12;
+  border-radius: 8px; padding: 6px 4px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  transition: all .15s;
 }
-.rf-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+.rf-btn.active {
+  background: linear-gradient(135deg, #EA580C, #F97316); color: #FFF; border-color: transparent;
+  box-shadow: 0 2px 6px rgba(234,88,12,0.25);
+}
 .nav-list { display: flex; flex-direction: column; gap: 3px; }
 .nav-link {
-  display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 8px;
-  text-decoration: none; color: var(--text); font-size: 12.5px; line-height: 1.35;
-  transition: background .12s;
+  display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 10px;
+  text-decoration: none; color: var(--text); font-size: 12.5px; line-height: 1.38;
+  transition: background .14s, color .14s;
 }
-.nav-link:hover, .nav-link.active { background: #EFF6FF; color: var(--navy); font-weight: 700; }
+.nav-link:hover, .nav-link.active {
+  background: linear-gradient(90deg, #FFF7ED 0%, #FFEDD5 100%);
+  color: var(--orange-deep); font-weight: 700;
+}
 .nav-badge {
-  flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; color: #FFF;
+  flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; color: #FFF;
 }
-.badge-s { background: #B91C1C; }
-.badge-a { background: #1D4ED8; }
-.badge-b { background: #047857; }
-.badge-guide { background: var(--navy); }
-.badge-ap { background: #6D28D9; }
+.badge-s { background: linear-gradient(135deg, #DC2626, #EF4444); }
+.badge-a { background: linear-gradient(135deg, #EA580C, #F97316); }
+.badge-b { background: linear-gradient(135deg, #D97706, #F59E0B); }
+.badge-guide { background: linear-gradient(135deg, #C2410C, #EA580C); }
+.badge-ap { background: linear-gradient(135deg, #EA580C, #FB923C); }
 
 .main {
-  margin-left: var(--sidebar-w); flex: 1; padding: 20px 24px 80px;
+  margin-left: var(--sidebar-w); flex: 1; padding: 24px 28px 120px;
   max-width: calc(980px + var(--sidebar-w));
+  background: #FFFFFF;
 }
 
-/* カード・ヒーロー */
+/* カード・ヒーロー（純白背景＋やわらかなオレンジの彩り） */
 .chapter-card {
-  background: var(--card); border-radius: 14px; padding: 24px 26px;
-  margin-bottom: 24px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-  border: 1px solid #E2E8F0;
+  background: #FFFFFF; border-radius: 18px; padding: 26px 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 24px rgba(234, 88, 12, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
+  border: 1px solid #FFEDD5;
 }
 .hero-box {
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
-  border: 1.5px solid #BFDBFE; border-radius: 14px; padding: 22px; margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 22px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF8F0 52%, #FFEDD5 100%);
+  border: 1.5px solid #FED7AA; border-radius: 16px; padding: 24px 26px; margin-bottom: 22px;
 }
-.hero-kicker { font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 6px; }
-.hero-box h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.28; color: var(--navy); }
-.hero-box h1 span { font-size: 18px; color: var(--red); }
-.hero-desc { margin: 0 0 14px; font-size: 14px; color: #334155; }
+.hero-kicker {
+  display: inline-block; font-size: 11.5px; font-weight: 800; color: #C2410C;
+  background: #FFF7ED; border: 1px solid #FDBA74; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.hero-box h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.28; color: #431407; }
+.hero-box h1 span {
+  font-size: 18px;
+  background: linear-gradient(90deg, #EA580C, #F97316);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-desc { margin: 0 0 16px; font-size: 14px; color: #44403C; }
 .hero-quick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .cta-btn {
-  border: none; border-radius: 10px; padding: 10px 16px; font-size: 13.5px; font-weight: 700;
+  border: none; border-radius: 12px; padding: 10px 16px; font-size: 13.5px; font-weight: 700;
   cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  transition: transform .12s, box-shadow .15s;
 }
-.cta-red { background: #DC2626; color: #FFF; box-shadow: 0 3px 10px rgba(220,38,38,.3); }
-.cta-outline { background: #FFF; color: var(--navy); border: 1.5px solid var(--navy); }
+.cta-btn:active { transform: scale(0.97); }
+.cta-orange {
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 100%); color: #FFF;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+}
+.cta-red {
+  background: #FFF5F5; color: #DC2626; border: 1.5px solid #FCA5A5;
+}
+.cta-outline { background: #FFF; color: #C2410C; border: 1.5px solid #FDBA74; }
 .hero-right { text-align: center; flex-shrink: 0; }
-.rion-img { width: 132px; height: auto; border-radius: 14px; background: #FFF; padding: 6px; border: 1px solid #E2E8F0; }
-.rion-cap { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+.rion-img {
+  width: 134px; height: auto; border-radius: 18px; background: #FFF; padding: 8px;
+  border: 2px solid #FED7AA; box-shadow: 0 6px 18px rgba(234,88,12,0.12);
+}
+.rion-cap { font-size: 11px; color: #9A3412; font-weight: 700; margin-top: 6px; }
 
-/* 章バナー・見出し */
+/* 章バナー（おしゃれなオレンジグラデーション） */
 .chapter-banner {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  background: var(--navy); color: #FFF; border-radius: 10px; padding: 14px 18px;
+  background: linear-gradient(120deg, #C2410C 0%, #EA580C 45%, #FB923C 100%);
+  color: #FFF; border-radius: 14px; padding: 16px 20px;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.18);
 }
-.banner-part { font-size: 11.5px; color: #CBD5E1; margin-bottom: 2px; }
-.banner-title { margin: 0; font-size: 19px; line-height: 1.35; }
+.banner-part { font-size: 11.5px; color: #FFEDD5; margin-bottom: 2px; font-weight: 600; }
+.banner-title { margin: 0; font-size: 19.5px; line-height: 1.35; letter-spacing: 0.01em; }
 .banner-badge {
-  flex-shrink: 0; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 800; color: #FFF;
+  flex-shrink: 0; padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  color: #FFF; border: 1.5px solid rgba(255,255,255,0.65); box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
-.chapter-meta { font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 8px 0 14px; }
-.sub-h { font-size: 16px; color: var(--navy); margin: 18px 0 10px; }
+.chapter-meta { font-size: 12.5px; font-weight: 700; color: #9A3412; margin: 10px 0 14px; }
+.sub-h { font-size: 16px; color: #9A3412; margin: 18px 0 10px; }
 .sec-h {
-  font-size: 16px; color: var(--navy); margin: 20px 0 10px; padding: 4px 0 5px 11px;
-  border-left: 5px solid var(--navy); border-bottom: 1.5px solid #E2E8F0;
+  font-size: 16px; color: #7C2D12; margin: 22px 0 11px; padding: 4px 0 6px 14px;
+  position: relative; border-bottom: 1.5px solid #FFEDD5;
 }
-.sec-lead { font-size: 14px; margin: 6px 0 10px; color: #334155; }
-.sec-note { font-size: 12.5px; color: var(--muted); margin: 4px 0 8px; }
-.tbl-sub-title { font-size: 13.5px; font-weight: 800; color: var(--navy); margin: 12px 0 6px; }
+.sec-h::before {
+  content: ""; position: absolute; left: 0; top: 4px; bottom: 7px; width: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #EA580C 0%, #FB923C 100%);
+}
+.sec-lead { font-size: 14px; margin: 6px 0 10px; color: #44403C; }
+.sec-note { font-size: 12.5px; color: #78716C; margin: 4px 0 8px; }
+.tbl-sub-title { font-size: 13.5px; font-weight: 800; color: #C2410C; margin: 14px 0 6px; }
 
-/* 表 */
-.table-wrap { overflow-x: auto; margin: 8px 0 14px; border-radius: 8px; border: 1px solid var(--border); }
-.study-table { width: 100%; border-collapse: collapse; font-size: 13.8px; line-height: 1.62; }
+/* 表（すべて R=255 の白・クリーム系背景 → 赤い下敷きで赤文字100%消去！） */
+.table-wrap {
+  overflow-x: auto; margin: 10px 0 16px; border-radius: 12px;
+  border: 1px solid #FED7AA; background: #FFFFFF;
+}
+.study-table { width: 100%; border-collapse: collapse; font-size: 13.8px; line-height: 1.65; background: #FFFFFF; }
+.study-table thead tr {
+  background: linear-gradient(90deg, #EA580C 0%, #F97316 62%, #FB923C 100%);
+}
 .study-table th {
-  background: var(--navy-mid); color: #FFF; text-align: left; padding: 9px 12px; font-weight: 700;
-  border-right: 1px solid rgba(255,255,255,0.18);
+  color: #FFF; text-align: left; padding: 10px 13px; font-weight: 700;
+  border-right: 1px solid rgba(255,255,255,0.22);
 }
 .study-table th:last-child { border-right: none; }
 .study-table td {
-  padding: 9px 12px; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; vertical-align: middle;
+  padding: 10px 13px; border-top: 1px solid #FFEDD5; border-right: 1px solid #FFEDD5;
+  vertical-align: middle; background: #FFFFFF;
 }
 .study-table td:last-child { border-right: none; }
-.study-table tbody tr:nth-child(even) { background: #F8FAFC; }
+.study-table tbody tr:nth-child(even) td { background: #FFFBF7; }
 .study-table td.col-key {
-  background: #EDF2F7; font-weight: 700; width: 25%; min-width: 125px;
+  background: #FFF4E6; font-weight: 700; width: 25%; min-width: 125px; color: #431407;
 }
-.study-table tbody tr:nth-child(even) td.col-key { background: #E2E8F0; }
+.study-table tbody tr:nth-child(even) td.col-key { background: #FFEDD5; }
 
 /* 箇条書き */
 .study-list { margin: 8px 0 14px; padding-left: 20px; font-size: 14px; }
 .study-list li { margin-bottom: 6px; }
+.study-list li::marker { color: var(--orange-mid); }
 
 /* SVG図解 */
 .diagram-box {
-  margin: 12px 0 16px; padding: 12px; background: #FFFFFF;
-  border: 1px solid #E2E8F0; border-radius: 10px; text-align: center;
+  margin: 14px 0 18px; padding: 14px; background: #FFFFFF;
+  border: 1px solid #FFEDD5; border-radius: 14px; text-align: center;
 }
 .diagram-svg { width: 100%; max-width: 740px; height: auto; display: block; margin: 0 auto; }
-.diagram-box figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+.diagram-box figcaption { font-size: 12px; color: #9A3412; margin-top: 7px; font-weight: 600; }
 
-/* コールアウトボックス */
+/* コールアウトボックス（すべて R=255 背景で赤下敷き完全対応！） */
 .callout {
-  border-radius: 10px; padding: 12px 16px; margin: 14px 0; font-size: 13.8px;
+  border-radius: 12px; padding: 13px 16px; margin: 14px 0; font-size: 13.8px;
 }
 .callout-title { font-weight: 800; margin-bottom: 6px; font-size: 14px; }
 .callout p { margin: 0; }
 .callout ul { margin: 0; padding-left: 18px; }
 .callout li { margin-bottom: 4px; }
-.callout-blue { background: #EFF6FF; border: 1px solid #BFDBFE; border-left: 5px solid #2563EB; }
-.callout-blue .callout-title { color: #1D4ED8; }
-.callout-red { background: #FFF5F5; border: 1px solid #FECACA; border-left: 5px solid #DC2626; }
+.callout-orange { background: #FFF9F2; border: 1px solid #FED7AA; border-left: 5px solid #F97316; }
+.callout-orange .callout-title { color: #C2410C; }
+.callout-red { background: #FFF5F5; border: 1px solid #FECACA; border-left: 5px solid #EF4444; }
 .callout-red .callout-title { color: #B91C1C; }
-.callout-amber { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 5px solid #D97706; }
+.callout-amber { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 5px solid #F59E0B; }
 .callout-amber .callout-title { color: #B45309; }
 
 /* =========================================================
-   赤文字 ＆ 赤シート暗記システム
+   赤文字（R=255）＆ 一括マスク暗記システム
    ========================================================= */
 .red-key {
   color: var(--red);
@@ -212,98 +267,136 @@ body {
   transition: background-color .15s, color .15s, box-shadow .15s;
 }
 body.red-sheet-on .red-key {
-  background-color: var(--red-mask);
+  background-color: #E11D48;
   color: transparent !important;
   cursor: pointer;
   user-select: none;
   padding: 1px 6px;
   margin: 0 1px;
-  box-shadow: inset 0 0 0 1px rgba(153, 27, 27, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(159, 18, 57, 0.3);
 }
-body.red-sheet-on .red-key:hover {
-  background-color: #B91C1C;
-}
+body.red-sheet-on .red-key:hover { background-color: #BE123C; }
 body.red-sheet-on .red-key.revealed {
-  background-color: #FEE2E2;
+  background-color: #FFF0F0;
   color: var(--red) !important;
   box-shadow: 0 0 0 1.5px #FCA5A5;
 }
-/* SVG内の赤キーワードも赤シート連動！ */
 body.red-sheet-on .svg-red {
-  fill: #DC2626 !important;
+  fill: #E11D48 !important;
   opacity: 0.08;
   cursor: pointer;
   transition: opacity .15s;
 }
-body.red-sheet-on .svg-red.revealed {
-  opacity: 1 !important;
-}
+body.red-sheet-on .svg-red.revealed { opacity: 1 !important; }
 
-/* 動かせるリアル赤シート（半透明フィルム） */
+/* =========================================================
+   本物の光学「赤い下敷き」（mix-blend-mode: multiply）
+   ※ 親に transform や isolation を一切持たせず body 直下に置くことで
+     白・クリーム背景（R=255）と赤文字（#FF1F1F: R=255）を
+     純赤フィルター（#E20000: G=0, B=0）で乗算し、赤文字を100%完全消去！
+   ========================================================= */
 #redFilm {
   position: fixed;
-  top: 140px; left: 50%; transform: translateX(-50%);
-  width: min(90vw, 520px); height: 210px;
-  background: rgba(220, 20, 20, 0.88);
-  mix-blend-mode: screen;
-  border: 3px solid rgba(185, 28, 28, 0.95);
-  border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(185, 28, 28, 0.35);
   z-index: 2000;
+  background: #E20000;
+  mix-blend-mode: multiply;
+  border: 2px solid #B91C1C;
+  border-top: none;
+  border-radius: 0 0 14px 14px;
   cursor: grab;
   touch-action: none;
-  resize: both;
-  overflow: hidden;
   display: none;
 }
 #redFilm.show { display: block; }
 #redFilm:active { cursor: grabbing; }
-.film-bar {
-  position: absolute; top: 0; left: 0; right: 0; height: 30px;
-  background: rgba(127, 29, 29, 0.92); color: #FFF;
-  font-size: 11.5px; font-weight: 700; display: flex; align-items: center;
-  justify-content: space-between; padding: 0 10px; mix-blend-mode: normal;
+
+#redFilmBar {
+  position: fixed;
+  z-index: 2001;
+  height: 36px;
+  background: linear-gradient(90deg, #991B1B 0%, #DC2626 100%);
+  color: #FFFFFF;
+  border-radius: 12px 12px 0 0;
+  padding: 0 10px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 -2px 10px rgba(153, 27, 27, 0.25);
 }
+#redFilmBar.show { display: flex; }
+#redFilmBar:active { cursor: grabbing; }
+.film-bar-btns { display: flex; align-items: center; gap: 5px; }
+.film-mini-btn {
+  background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+  color: #FFF; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700;
+  cursor: pointer;
+}
+.film-mini-btn:hover { background: rgba(255,255,255,0.34); }
 .film-close {
-  background: rgba(255,255,255,0.2); border: none; color: #FFF; border-radius: 4px;
-  padding: 2px 8px; cursor: pointer; font-weight: 700; font-size: 11px;
+  background: #FFFFFF; color: #B91C1C; border: none; border-radius: 6px;
+  padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
 }
+
+#redFilmResize {
+  position: fixed;
+  z-index: 2002;
+  width: 28px; height: 28px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #B91C1C;
+  border: 2px solid #B91C1C;
+  border-radius: 8px 0 12px 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: nwse-resize;
+  touch-action: none;
+  user-select: none;
+}
+#redFilmResize.show { display: flex; }
 
 /* 過去問ミニチェック */
 .quiz-box {
-  background: #F0FDF4; border: 1.5px solid #86EFAC; border-top: 4px solid var(--green);
-  border-radius: 10px; padding: 14px 16px; margin-top: 16px;
+  background: #FFFBF7; border: 1.5px solid #FDBA74; border-top: 4px solid #F97316;
+  border-radius: 14px; padding: 15px 17px; margin-top: 18px;
 }
 .quiz-box-header {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
-  font-weight: 800; color: var(--green); font-size: 14.5px; margin-bottom: 10px;
+  font-weight: 800; color: #C2410C; font-size: 14.5px; margin-bottom: 11px;
 }
-.quiz-hint { font-size: 11.5px; background: #DCFCE7; color: #166534; padding: 2px 9px; border-radius: 999px; }
+.quiz-hint { font-size: 11.5px; background: #FFEDD5; color: #9A3412; padding: 3px 10px; border-radius: 999px; }
 .quiz-item {
-  background: #FFF; border: 1px solid #D1FAE5; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px;
+  background: #FFFFFF; border: 1px solid #FFEDD5; border-radius: 10px; padding: 13px 15px; margin-bottom: 10px;
 }
 .quiz-item:last-child { margin-bottom: 0; }
 .quiz-stem { font-weight: 700; font-size: 13.8px; margin-bottom: 9px; color: var(--text); }
-.quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .quiz-opt {
   display: flex; align-items: center; gap: 8px; text-align: left;
-  background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px;
-  padding: 8px 10px; cursor: pointer; font-size: 13px; color: var(--text);
-  transition: all .12s;
+  background: #FFFDFB; border: 1.5px solid #FED7AA; border-radius: 10px;
+  padding: 9px 11px; cursor: pointer; font-size: 13px; color: var(--text);
+  transition: all .14s;
 }
-.quiz-opt:hover { border-color: var(--blue); background: #EFF6FF; }
+.quiz-opt:hover { border-color: #F97316; background: #FFF7ED; }
 .opt-num {
   flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--navy); color: #FFF; font-size: 11.5px; font-weight: 800;
+  background: linear-gradient(135deg, #EA580C, #F97316); color: #FFF; font-size: 11.5px; font-weight: 800;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.quiz-opt.correct { background: #DCFCE7; border-color: #16A34A; font-weight: 700; }
+.quiz-opt.correct { background: #ECFDF5; border-color: #16A34A; font-weight: 700; }
 .quiz-opt.correct .opt-num { background: #16A34A; }
-.quiz-opt.wrong { background: #FEE2E2; border-color: #DC2626; }
+.quiz-opt.wrong { background: #FFF5F5; border-color: #DC2626; }
 .quiz-opt.wrong .opt-num { background: #DC2626; }
 .quiz-feedback {
-  margin-top: 9px; padding: 9px 12px; border-radius: 8px; background: #F8FAFC;
-  border-left: 4px solid var(--green); font-size: 13px;
+  margin-top: 10px; padding: 10px 13px; border-radius: 10px; background: #FFFDF9;
+  border: 1px solid #FFEDD5; border-left: 4px solid #F97316; font-size: 13px;
 }
 .quiz-judge { font-weight: 800; margin-bottom: 3px; }
 .quiz-judge.ok { color: #15803D; }
@@ -312,46 +405,44 @@ body.red-sheet-on .svg-red.revealed {
 /* 付録 */
 .traps-list { list-style: none; padding: 0; margin: 10px 0 18px; }
 .traps-list li {
-  display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px;
-  border-bottom: 1px solid #F1F5F9; font-size: 13.8px;
+  display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px;
+  border-bottom: 1px solid #FFF0E0; font-size: 13.8px;
 }
 .trap-num {
-  flex-shrink: 0; background: #FEE2E2; color: #B91C1C; font-weight: 800;
-  font-size: 11.5px; padding: 2px 7px; border-radius: 6px; margin-top: 2px;
+  flex-shrink: 0; background: linear-gradient(135deg, #EA580C, #FB923C); color: #FFFFFF; font-weight: 800;
+  font-size: 11.5px; padding: 2px 8px; border-radius: 6px; margin-top: 2px;
 }
 .chk-progress-wrap { margin: 8px 0 12px; }
-.chk-progress-label { font-size: 13px; margin-bottom: 5px; color: var(--navy); }
-.chk-bar-bg { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
-.chk-bar-fill { height: 100%; background: linear-gradient(90deg, #2563EB, #10B981); transition: width .25s; }
+.chk-progress-label { font-size: 13px; margin-bottom: 5px; color: #9A3412; }
+.chk-bar-bg { height: 10px; background: #FFEDD5; border-radius: 999px; overflow: hidden; }
+.chk-bar-fill { height: 100%; background: linear-gradient(90deg, #EA580C, #F97316, #FBBF24); transition: width .25s; }
 .chk-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
 .chk-row {
-  display: flex; align-items: flex-start; gap: 9px; padding: 8px 11px;
-  background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px;
-  cursor: pointer; font-size: 13.5px;
+  display: flex; align-items: flex-start; gap: 9px; padding: 9px 12px;
+  background: #FFFBF7; border: 1px solid #FFEDD5; border-radius: 10px;
+  cursor: pointer; font-size: 13.5px; transition: background .15s;
 }
-.chk-row:has(input:checked) { background: #ECFDF5; border-color: #86EFAC; color: #166534; }
-.chk-input { margin-top: 4px; width: 17px; height: 17px; accent-color: #15803D; flex-shrink: 0; }
-.chk-num { font-weight: 800; color: var(--navy); font-size: 12px; margin-top: 2px; }
+.chk-row:has(input:checked) { background: #FFF7ED; border-color: #FB923C; color: #9A3412; }
+.chk-input { margin-top: 4px; width: 17px; height: 17px; accent-color: #EA580C; flex-shrink: 0; }
+.chk-num { font-weight: 800; color: #C2410C; font-size: 12px; margin-top: 2px; }
 
-/* コンパクトモード切替 */
+/* コンパクトモード */
 body.compact-mode .beginner-only { display: none !important; }
 body.compact-mode .chapter-card { padding: 18px 20px; }
 body.compact-mode .study-table { font-size: 13px; }
 
-/* 検索ハイライト・非表示 */
 .hidden-by-filter { display: none !important; }
 .drawer-backdrop {
-  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 850;
+  display: none; position: fixed; inset: 0; background: rgba(67, 20, 7, 0.35); z-index: 850;
 }
 .drawer-backdrop.show { display: block; }
 
-/* モバイル・iPad対応 */
 @media (max-width: 960px) {
   .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
-  .sidebar { transform: translateX(-100%); box-shadow: 4px 0 20px rgba(0,0,0,0.18); }
+  .sidebar { transform: translateX(-100%); box-shadow: 4px 0 24px rgba(154, 52, 18, 0.16); }
   .sidebar.open { transform: translateX(0); }
-  .main { margin-left: 0; padding: 14px 12px 72px; max-width: 100%; }
-  .hero-box { flex-direction: column-reverse; text-align: center; padding: 16px; }
+  .main { margin-left: 0; padding: 14px 12px 96px; max-width: 100%; }
+  .hero-box { flex-direction: column-reverse; text-align: center; padding: 18px 16px; }
   .hero-quick-actions { justify-content: center; }
   .chapter-card { padding: 16px 14px; }
   .chapter-banner { flex-direction: column; align-items: flex-start; }
@@ -359,9 +450,10 @@ body.compact-mode .study-table { font-size: 13px; }
   .brand small { display: none; }
   .score-pill { display: none; }
   .btn-reset { display: none; }
+  .ctrl-btn { padding: 6px 10px; font-size: 11.8px; }
 }
 @media print {
-  .topbar, .sidebar, #redFilm, .hero-quick-actions { display: none !important; }
+  .topbar, .sidebar, #redFilm, #redFilmBar, #redFilmResize, .hero-quick-actions { display: none !important; }
   .main { margin-left: 0; padding: 0; max-width: 100%; }
   .chapter-card { box-shadow: none; border: none; break-after: page; }
 }
@@ -378,8 +470,8 @@ body.compact-mode .study-table { font-size: 13px; }
     </div>
   </div>
   <div class="topbar-controls">
-    <button type="button" class="ctrl-btn btn-redsheet" id="redSheetBtn" title="ショートカット: Rキー">🟥 赤シート OFF</button>
-    <button type="button" class="ctrl-btn btn-film" id="filmBtn" title="ドラッグできる赤い下敷きシート">📄 動かすシート</button>
+    <button type="button" class="ctrl-btn btn-film" id="filmBtn" title="本物の赤い下敷きをかざして赤文字を消す">📄 赤い下敷き</button>
+    <button type="button" class="ctrl-btn btn-redsheet" id="redSheetBtn" title="ショートカット: Rキー">🟥 一括マスク OFF</button>
     <button type="button" class="ctrl-btn btn-mode" id="modeBtn">📘 しっかり版</button>
     <button type="button" class="ctrl-btn btn-reset" id="resetRevealBtn" title="めくった赤文字をすべて隠す">↺ 隠す</button>
     <span class="score-pill" id="scorePill">演習 0 / 42</span>
@@ -388,13 +480,18 @@ body.compact-mode .study-table { font-size: 13px; }
 
 <div class="drawer-backdrop" id="backdrop"></div>
 
-<!-- ドラッグ可能なリアル赤シート -->
-<div id="redFilm" aria-label="動かせる赤シート">
-  <div class="film-bar">
-    <span>🟥 ドラッグで移動（右下角でサイズ変更）</span>
-    <button type="button" class="film-close" id="filmClose">閉じる</button>
+<!-- 本物の光学「赤い下敷き」（body直下に独立配置してページ全体とmultiply合成！） -->
+<div id="redFilmBar" aria-label="赤い下敷き操作バー">
+  <span>🟥 赤い下敷き（ドラッグ移動）</span>
+  <div class="film-bar-btns">
+    <button type="button" class="film-mini-btn" data-h="120">小</button>
+    <button type="button" class="film-mini-btn" data-h="220">中</button>
+    <button type="button" class="film-mini-btn" data-h="360">大</button>
+    <button type="button" class="film-close" id="filmClose">✕ 閉じる</button>
   </div>
 </div>
+<div id="redFilm" aria-label="赤い下敷き本体"></div>
+<div id="redFilmResize" title="ドラッグでサイズ変更">↘</div>
 
 <div class="layout">
   <aside class="sidebar" id="sidebar">
@@ -420,20 +517,21 @@ body.compact-mode .study-table { font-size: 13px; }
           <h1>リハビリテーション医学<br><span>赤シート対応 まとめテキスト</span></h1>
           <p class="hero-desc">はり師・きゅう師国家試験において「リハビリテーション医学」は、第29回以降<strong>午前 問題71〜82の12問（全180問中6.7％）</strong>が固定枠となっています。さらに午前末尾の症例問題（問題83〜90）にも高次脳機能障害や歩行障害などが混ざるため、実質的な守備範囲は<strong>約13〜14問</strong>です。範囲が狭く、しかも出題テーマが驚くほど固定されているため、<strong>最短で高得点が狙える超コスパ科目</strong>です！</p>
           <div class="hero-quick-actions">
-            <button type="button" class="cta-btn cta-red" id="heroRedBtn">🟥 赤シートをONにして暗記スタート</button>
+            <button type="button" class="cta-btn cta-orange" id="heroFilmBtn">📄 赤い下敷きを出して暗記する</button>
+            <button type="button" class="cta-btn cta-red" id="heroRedBtn">🟥 一括マスク（タップめくり）</button>
             <a class="cta-btn cta-outline" href="#ch-7">最頻出「第7章 脊髄損傷」へ →</a>
           </div>
         </div>
         <div class="hero-right">
           <img src="assets/rion-sensei.png" alt="リオン先生" class="rion-img"/>
-          <div class="rion-cap">赤文字をタップして暗記チェック！</div>
+          <div class="rion-cap">赤い下敷きをかざすと赤文字が消えます！</div>
         </div>
       </div>
 
       <h2 class="sub-h">📊 過去10年（112問）の出題優先度マップ</h2>
       <div class="table-wrap"><table class="study-table"><thead><tr><th>優先ランク</th><th>対象テーマ（対応章）</th><th>過去10年出題数</th><th>攻略のねらい</th></tr></thead><tbody><tr><td class="col-key">S（必修）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">脊髄損傷</span>（7章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">脳性麻痺・二分脊椎</span>（13章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">関節リウマチ</span>（10章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">パーキンソン病</span>（9章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">理念・分野・チーム・ICF</span>（1・2章）</td><td>42問（37.5%）</td><td>最優先で完璧に！ここを固めるだけで得点が一気に安定する</td></tr><tr><td class="col-key">A（頻出）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">評価スケール</span>（MMT・FIM・BRS等：3章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">歩行・運動学</span>（5・6章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">義肢・装具</span>（4章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">呼吸・心臓リハ</span>（12章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">フレイル・サルコペニア</span>（14章）</td><td>40問（35.7%）</td><td>分類表と数値の丸暗記がそのまま1点になる。費用対効果が最高</td></tr><tr><td class="col-key">B（押さえ）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">脳血管障害・高次脳・摂食嚥下</span>（8章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">骨関節疾患・切断</span>（11章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">制度・法規</span>（2章）／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">がん・骨転移</span>（14章）</td><td>25問（22.3%）</td><td>頻出ポイント＋ひっかけだけ確実に押さえる（症例問題対策にも有効）</td></tr><tr><td class="col-key">C（余力）</td><td>ALS・原始反射詳細・物理療法細目・車いす詳細</td><td>5問（4.5%）</td><td>深追い不要。本書の要点だけ知っておけば十分</td></tr></tbody></table></div>
 
-      <div class="callout callout-blue">
+      <div class="callout callout-orange">
         <div class="callout-title">🎯 国試攻略の3大鉄則</div>
         <ul><li><strong>計算問題・図表問題は10年間ゼロ</strong>：すべて文章による4肢択一知識問題です。</li><li><strong>頻出4パターンの組合せ問題</strong>に注意：①職種×業務 ②疾患×異常歩行 ③疾患×装具 ④疾患×換気障害。</li><li><strong>直近トレンド（第33〜34回）</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">改訂日本版フレイル基準</span>が2年連続出題、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">身体障害者福祉法</span>や<span class="red-key" tabindex="0" role="button" aria-label="重要語句">二分脊椎</span>、症例問題での<span class="red-key" tabindex="0" role="button" aria-label="重要語句">遂行機能障害</span>など最新トピックも増加しています。</li></ul>
       </div>
@@ -450,7 +548,7 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Sランク｜必修（総論全体で10年21問・毎年出題）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>「リハビリテーション」とは単なる「機能訓練（筋トレや歩行練習）」のことではありません。語源は <strong>re（再び）＋ habilis（適した）＋ ation（状態にする）</strong> で、病気や障害があっても<strong>「人間らしく生きる権利の回復（全人間的復権）」</strong>を目指す考え方です。国試では特に<strong>「4分野の具体例（なかでも社会的リハ）」</strong>と<strong>「ICF（国際生活機能分類）のしくみ」</strong>が毎年のように出題されます。</p>
             </div>
@@ -462,28 +560,28 @@ body.compact-mode .study-table { font-size: 13px; }
     </marker>
   </defs>
   <!-- 急性期 -->
-  <rect x="12" y="18" width="218" height="174" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <rect x="12" y="18" width="218" height="40" rx="12" fill="#2563EB"/>
-  <rect x="12" y="42" width="218" height="16" fill="#2563EB"/>
+  <rect x="12" y="18" width="218" height="174" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <rect x="12" y="18" width="218" height="40" rx="12" fill="#EA580C"/>
+  <rect x="12" y="42" width="218" height="16" fill="#EA580C"/>
   <text x="121" y="44" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">① 急性期</text>
-  <text x="121" y="78" text-anchor="middle" fill="#1E40AF" font-size="12" font-weight="700">発症直後〜数週間（ICU・SCU）</text>
-  <text x="26" y="104" fill="#1F2937" font-size="12.5">● 目的：<tspan fill="#CC0000" font-weight="700" class="svg-red">早期離床・廃用予防</tspan></text>
-  <text x="26" y="126" fill="#1F2937" font-size="12.5">● ポジショニング・リスク管理</text>
-  <text x="26" y="148" fill="#1F2937" font-size="12.5">● <tspan fill="#CC0000" font-weight="700" class="svg-red">起立性低血圧</tspan>に配慮</text>
+  <text x="121" y="78" text-anchor="middle" fill="#9A3412" font-size="12" font-weight="700">発症直後〜数週間（ICU・SCU）</text>
+  <text x="26" y="104" fill="#292524" font-size="12.5">● 目的：<tspan fill="#FF1F1F" font-weight="700" class="svg-red">早期離床・廃用予防</tspan></text>
+  <text x="26" y="126" fill="#292524" font-size="12.5">● ポジショニング・リスク管理</text>
+  <text x="26" y="148" fill="#292524" font-size="12.5">● <tspan fill="#FF1F1F" font-weight="700" class="svg-red">起立性低血圧</tspan>に配慮</text>
   <text x="26" y="172" fill="#B91C1C" font-size="11.5" font-weight="700">※神経症状増悪時は訓練回避</text>
 
   <line x1="236" y1="105" x2="262" y2="105" stroke="#475569" stroke-width="3" marker-end="url(#arr1)"/>
 
   <!-- 回復期 -->
-  <rect x="270" y="18" width="218" height="174" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <rect x="270" y="18" width="218" height="40" rx="12" fill="#059669"/>
-  <rect x="270" y="42" width="218" height="16" fill="#059669"/>
+  <rect x="270" y="18" width="218" height="174" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <rect x="270" y="18" width="218" height="40" rx="12" fill="#D97706"/>
+  <rect x="270" y="42" width="218" height="16" fill="#D97706"/>
   <text x="379" y="44" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">② 回復期</text>
-  <text x="379" y="78" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700">数週〜数ヵ月（回復期リハ病棟）</text>
-  <text x="284" y="104" fill="#1F2937" font-size="12.5">● 目的：<tspan fill="#CC0000" font-weight="700" class="svg-red">機能回復・ADL自立</tspan></text>
-  <text x="284" y="126" fill="#1F2937" font-size="12.5">● <tspan fill="#CC0000" font-weight="700" class="svg-red">歩行能力の向上</tspan>（第29回）</text>
-  <text x="284" y="148" fill="#1F2937" font-size="12.5">● 集中的訓練・在宅復帰支援</text>
-  <text x="284" y="172" fill="#065F46" font-size="11.5" font-weight="700">※多職種カンファレンス実施</text>
+  <text x="379" y="78" text-anchor="middle" fill="#92400E" font-size="12" font-weight="700">数週〜数ヵ月（回復期リハ病棟）</text>
+  <text x="284" y="104" fill="#292524" font-size="12.5">● 目的：<tspan fill="#FF1F1F" font-weight="700" class="svg-red">機能回復・ADL自立</tspan></text>
+  <text x="284" y="126" fill="#292524" font-size="12.5">● <tspan fill="#FF1F1F" font-weight="700" class="svg-red">歩行能力の向上</tspan>（第29回）</text>
+  <text x="284" y="148" fill="#292524" font-size="12.5">● 集中的訓練・在宅復帰支援</text>
+  <text x="284" y="172" fill="#92400E" font-size="11.5" font-weight="700">※多職種カンファレンス実施</text>
 
   <line x1="494" y1="105" x2="520" y2="105" stroke="#475569" stroke-width="3" marker-end="url(#arr1)"/>
 
@@ -493,9 +591,9 @@ body.compact-mode .study-table { font-size: 13px; }
   <rect x="528" y="42" width="220" height="16" fill="#D97706"/>
   <text x="638" y="44" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">③ 生活期（旧：維持期）</text>
   <text x="638" y="78" text-anchor="middle" fill="#92400E" font-size="12" font-weight="700">在宅・通所リハ・訪問リハ・施設</text>
-  <text x="542" y="104" fill="#1F2937" font-size="12.5">● 目的：能力の<tspan fill="#CC0000" font-weight="700" class="svg-red">維持・社会参加</tspan></text>
-  <text x="542" y="126" fill="#1F2937" font-size="12.5">● 医療保険→介護保険へ橋渡し</text>
-  <text x="542" y="148" fill="#1F2937" font-size="12.5">● 片麻痺最多装具：<tspan fill="#CC0000" font-weight="700" class="svg-red">短下肢装具</tspan></text>
+  <text x="542" y="104" fill="#292524" font-size="12.5">● 目的：能力の<tspan fill="#FF1F1F" font-weight="700" class="svg-red">維持・社会参加</tspan></text>
+  <text x="542" y="126" fill="#292524" font-size="12.5">● 医療保険→介護保険へ橋渡し</text>
+  <text x="542" y="148" fill="#292524" font-size="12.5">● 片麻痺最多装具：<tspan fill="#FF1F1F" font-weight="700" class="svg-red">短下肢装具</tspan></text>
   <text x="542" y="172" fill="#92400E" font-size="11.5" font-weight="700">※自己効力感・地域リハ重視</text>
 </svg>
 <figcaption>図1-1　リハビリテーションの3つの病期（急性期 → 回復期 → 生活期）</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>病期</th><th>時期・場所</th><th>主な目的と国試ポイント</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">急性期</span></td><td>発症直後〜数週間<br>（ICU・SCU・急性期病棟）</td><td>原疾患の治療と並行して行う。目的は<span class="red-key" tabindex="0" role="button" aria-label="重要語句">早期離床</span>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">廃用症候群の予防</span>・ポジショニング。<br>※<strong>神経症状が増悪しているときは動作を伴う訓練を行わない</strong>。<span class="red-key" tabindex="0" role="button" aria-label="重要語句">起立性低血圧</span>に配慮する。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">回復期</span></td><td>発症後数週〜数ヵ月<br>（回復期リハ病棟など）</td><td>病状安定後に集中的な訓練を行う。目的は機能回復・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ADL自立</span>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">歩行能力の向上</span>（第29回正答）・在宅復帰。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">生活期</span>（旧：維持期）</td><td>発症後数ヵ月以降<br>（在宅・通所リハ・訪問リハ・施設）</td><td>介護保険へ橋渡し。獲得した能力の<span class="red-key" tabindex="0" role="button" aria-label="重要語句">維持</span>と<span class="red-key" tabindex="0" role="button" aria-label="重要語句">社会参加</span>、自己効力感の促進。<br>※脳卒中片麻痺の生活期で最も多い装具は<span class="red-key" tabindex="0" role="button" aria-label="重要語句">短下肢装具</span>（第30回正答）。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">4. 障害モデルの変遷：ICIDH から ICF へ</h3><p class="beginner-only sec-lead">かつてWHOが1980年に作った <strong>ICIDH（国際障害分類）</strong> は、「病気 → 機能障害 → 能力低下 → 社会的不利」と<strong>マイナス面だけを一方向に捉える</strong>点が問題視されました。そこで2001年に採択されたのが <strong>ICF（国際生活機能分類）</strong> です。ICFは障害のある人だけでなく<strong>すべての人</strong>を対象とし、プラス面（できること＝生活機能）と周囲の環境（背景因子）が<strong>双方向に影響し合う</strong>モデルです。</p><figure class="diagram-box">
@@ -509,28 +607,28 @@ body.compact-mode .study-table { font-size: 13px; }
     </marker>
   </defs>
   <!-- 健康状態 -->
-  <rect x="245" y="12" width="230" height="48" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
-  <text x="360" y="34" text-anchor="middle" fill="#1E3A8A" font-size="15" font-weight="700">健康状態（疾患・外傷・加齢）</text>
-  <text x="360" y="52" text-anchor="middle" fill="#CC0000" font-size="11.5" font-weight="700" class="svg-red">※生活機能には含まれない！（第34回）</text>
+  <rect x="245" y="12" width="230" height="48" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2"/>
+  <text x="360" y="34" text-anchor="middle" fill="#9A3412" font-size="15" font-weight="700">健康状態（疾患・外傷・加齢）</text>
+  <text x="360" y="52" text-anchor="middle" fill="#FF1F1F" font-size="11.5" font-weight="700" class="svg-red">※生活機能には含まれない！（第34回）</text>
 
   <!-- 生活機能グループ枠 -->
-  <rect x="26" y="88" width="668" height="114" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2" stroke-dasharray="6,4"/>
-  <text x="44" y="108" fill="#15803D" font-size="12.5" font-weight="700">生活機能（3要素：心・活・参）</text>
+  <rect x="26" y="88" width="668" height="114" rx="14" fill="#FFF9F2" stroke="#EA580C" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="44" y="108" fill="#C2410C" font-size="12.5" font-weight="700">生活機能（3要素：心・活・参）</text>
 
   <!-- 心身機能・身体構造 -->
-  <rect x="44" y="118" width="186" height="70" rx="35" fill="#BBF7D0" stroke="#15803D" stroke-width="2"/>
-  <text x="137" y="146" text-anchor="middle" fill="#14532D" font-size="14" font-weight="700" class="svg-red">心身機能・身体構造</text>
-  <text x="137" y="166" text-anchor="middle" fill="#166534" font-size="11.5">生命レベル（呼吸・筋力・麻痺）</text>
+  <rect x="44" y="118" width="186" height="70" rx="35" fill="#FFE4C4" stroke="#C2410C" stroke-width="2"/>
+  <text x="137" y="146" text-anchor="middle" fill="#7C2D12" font-size="14" font-weight="700" class="svg-red">心身機能・身体構造</text>
+  <text x="137" y="166" text-anchor="middle" fill="#9A3412" font-size="11.5">生命レベル（呼吸・筋力・麻痺）</text>
 
   <!-- 活動 -->
-  <rect x="267" y="118" width="186" height="70" rx="35" fill="#BBF7D0" stroke="#15803D" stroke-width="2"/>
-  <text x="360" y="146" text-anchor="middle" fill="#CC0000" font-size="15" font-weight="700" class="svg-red">活 動</text>
-  <text x="360" y="166" text-anchor="middle" fill="#166534" font-size="11.5">個人レベル（歩行・利き手交換）</text>
+  <rect x="267" y="118" width="186" height="70" rx="35" fill="#FFE4C4" stroke="#C2410C" stroke-width="2"/>
+  <text x="360" y="146" text-anchor="middle" fill="#FF1F1F" font-size="15" font-weight="700" class="svg-red">活 動</text>
+  <text x="360" y="166" text-anchor="middle" fill="#9A3412" font-size="11.5">個人レベル（歩行・利き手交換）</text>
 
   <!-- 参加 -->
-  <rect x="490" y="118" width="186" height="70" rx="35" fill="#BBF7D0" stroke="#15803D" stroke-width="2"/>
-  <text x="583" y="146" text-anchor="middle" fill="#14532D" font-size="15" font-weight="700" class="svg-red">参 加</text>
-  <text x="583" y="166" text-anchor="middle" fill="#166534" font-size="11.5">社会レベル（復職・地域活動）</text>
+  <rect x="490" y="118" width="186" height="70" rx="35" fill="#FFE4C4" stroke="#C2410C" stroke-width="2"/>
+  <text x="583" y="146" text-anchor="middle" fill="#7C2D12" font-size="15" font-weight="700" class="svg-red">参 加</text>
+  <text x="583" y="166" text-anchor="middle" fill="#9A3412" font-size="11.5">社会レベル（復職・地域活動）</text>
 
   <!-- 双方向矢印 -->
   <line x1="234" y1="153" x2="263" y2="153" stroke="#475569" stroke-width="2.2" marker-start="url(#biStart)" marker-end="url(#biEnd)"/>
@@ -538,11 +636,11 @@ body.compact-mode .study-table { font-size: 13px; }
   <line x1="360" y1="64" x2="360" y2="114" stroke="#475569" stroke-width="2.2" marker-start="url(#biStart)" marker-end="url(#biEnd)"/>
 
   <!-- 背景因子 -->
-  <rect x="85" y="232" width="245" height="62" rx="10" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+  <rect x="85" y="232" width="245" height="62" rx="10" fill="#FFF1F2" stroke="#DB2777" stroke-width="2"/>
   <text x="207" y="256" text-anchor="middle" fill="#9D174D" font-size="14.5" font-weight="700" class="svg-red">環境因子（背景因子）</text>
   <text x="207" y="276" text-anchor="middle" fill="#831843" font-size="11.5">家屋改修・福祉用具・家族・制度（促進/阻害）</text>
 
-  <rect x="390" y="232" width="245" height="62" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <rect x="390" y="232" width="245" height="62" rx="10" fill="#FFF8E1" stroke="#D97706" stroke-width="2"/>
   <text x="512" y="256" text-anchor="middle" fill="#92400E" font-size="14.5" font-weight="700" class="svg-red">個人因子（背景因子）</text>
   <text x="512" y="276" text-anchor="middle" fill="#78350F" font-size="11.5">年齢・性別・性格・生活歴・価値観</text>
 
@@ -604,48 +702,48 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Sランク｜必修（職種8問＋制度4問＝10年で12問）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>リハビリテーション医療は一人の医師だけで完結せず、多くの専門職がチームで支えます。国試では<strong>「どの職種が何を担当するか」</strong>の組合せ問題が超定番です（とくに<strong>MSW・作業療法士・義肢装具士・言語聴覚士</strong>）。また直近では<strong>介護保険 vs 障害者総合支援法の振り分け</strong>や、<strong>身体障害者福祉法の範囲</strong>も頻出しています。</p>
             </div>
           <div class="sec-block"><h3 class="sec-h">1. リハビリテーション医療チームの専門職と役割</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>職種</th><th>主な業務内容（国試の決め手キーワード）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">医師</span>（リハビリテーション科医）</td><td>診察・障害評価・リスク管理、リハ処方、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">義肢・装具の処方</span>（※処方は医師のみ！）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">義肢装具士（PO）</span></td><td>医師の処方にもとづく、義肢・装具の<span class="red-key" tabindex="0" role="button" aria-label="重要語句">採型・採寸・製作・適合</span>（※処方や歩行訓練はしない）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">理学療法士（PT）</span></td><td>運動療法・物理療法、基本動作訓練（起居・立ち上がり）、歩行訓練、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">義足での歩行訓練</span>。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">作業療法士（OT）</span><br>★頻出！</td><td>上肢・巧緻動作訓練、応用動作・ADL訓練、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">利き手交換訓練</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">自助具の作製</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">上肢装具・義手の訓練</span>（第31・34回正答）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">言語聴覚士（ST）</span></td><td>失語症・構音障害・聴覚障害の訓練、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">直接・間接の嚥下訓練</span>（第32回正答）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">医療ソーシャルワーカー（MSW）</span><br>★3年連続出題！</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">社会保険制度・社会資源の利用調整</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">退院後の施設利用調整</span>、経済的問題・社会復帰の相談（第30・31・32回正答）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">看護師</span></td><td>療養上の世話、バイタル・褥瘡・排泄管理、「できるADL」を「しているADL」へ定着させる。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">ケアマネジャー</span>（介護支援専門員）</td><td>介護保険の<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ケアプラン作成</span>・サービス事業者との連絡調整（※入浴介助は介護福祉士）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">管理栄養士</span></td><td>栄養管理・栄養指導（※嚥下訓練はSTの仕事であり管理栄養士は行わない）。</td></tr><tr><td class="col-key">保健師／介護福祉士</td><td>保健師＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">予防医療</span>・地域保健指導。介護福祉士＝食事・入浴・排泄など身体介護。</td></tr></tbody></table></div></div><div class="sec-block beginner-only"><h3 class="sec-h">2. チームアプローチの3モデル（新教科書重要）</h3><figure class="diagram-box beginner-only">
 <svg viewBox="0 0 760 220" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
   <!-- Multi -->
-  <rect x="10" y="12" width="234" height="196" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
-  <text x="127" y="36" text-anchor="middle" fill="#1B365D" font-size="13.5" font-weight="700" class="svg-red">マルチディシプリナリー</text>
+  <rect x="10" y="12" width="234" height="196" rx="12" fill="#FFFDFB" stroke="#64748B" stroke-width="2"/>
+  <text x="127" y="36" text-anchor="middle" fill="#C2410C" font-size="13.5" font-weight="700" class="svg-red">マルチディシプリナリー</text>
   <text x="127" y="53" text-anchor="middle" fill="#475569" font-size="11">（多職種参加型：縦の連携中心）</text>
-  <circle cx="127" cy="86" r="18" fill="#1B365D"/><text x="127" y="91" text-anchor="middle" fill="#FFF" font-size="11" font-weight="700">医師</text>
+  <circle cx="127" cy="86" r="18" fill="#C2410C"/><text x="127" y="91" text-anchor="middle" fill="#FFF" font-size="11" font-weight="700">医師</text>
   <line x1="127" y1="104" x2="55" y2="140" stroke="#64748B" stroke-width="2"/>
   <line x1="127" y1="104" x2="127" y2="140" stroke="#64748B" stroke-width="2"/>
   <line x1="127" y1="104" x2="199" y2="140" stroke="#64748B" stroke-width="2"/>
-  <circle cx="55" cy="152" r="16" fill="#DBEAFE" stroke="#2563EB"/><text x="55" y="156" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">PT</text>
-  <circle cx="127" cy="152" r="16" fill="#DBEAFE" stroke="#2563EB"/><text x="127" y="156" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">OT</text>
-  <circle cx="199" cy="152" r="16" fill="#DBEAFE" stroke="#2563EB"/><text x="199" y="156" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">ST</text>
+  <circle cx="55" cy="152" r="16" fill="#FFEDD5" stroke="#EA580C"/><text x="55" y="156" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="700">PT</text>
+  <circle cx="127" cy="152" r="16" fill="#FFEDD5" stroke="#EA580C"/><text x="127" y="156" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="700">OT</text>
+  <circle cx="199" cy="152" r="16" fill="#FFEDD5" stroke="#EA580C"/><text x="199" y="156" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="700">ST</text>
   <text x="127" y="192" text-anchor="middle" fill="#334155" font-size="11.5">例：救急外来・手術室</text>
 
   <!-- Inter -->
-  <rect x="262" y="12" width="236" height="196" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="380" y="36" text-anchor="middle" fill="#1D4ED8" font-size="13.5" font-weight="700" class="svg-red">インターディシプリナリー</text>
-  <text x="380" y="53" text-anchor="middle" fill="#1E40AF" font-size="11">（多職種連携型：カンファレンス合議）</text>
-  <polygon points="380,76 310,150 450,150" fill="none" stroke="#2563EB" stroke-width="2"/>
-  <line x1="380" y1="76" x2="380" y2="150" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <circle cx="380" cy="78" r="17" fill="#2563EB"/><text x="380" y="83" text-anchor="middle" fill="#FFF" font-size="11" font-weight="700">医師</text>
-  <circle cx="310" cy="150" r="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><text x="310" y="154" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">PT</text>
-  <circle cx="380" cy="150" r="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><text x="380" y="154" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">OT</text>
-  <circle cx="450" cy="150" r="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/><text x="450" y="154" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">MSW</text>
-  <text x="380" y="192" text-anchor="middle" fill="#1E40AF" font-size="11.5" font-weight="700">例：回復期リハ病棟・NST</text>
+  <rect x="262" y="12" width="236" height="196" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="380" y="36" text-anchor="middle" fill="#EA580C" font-size="13.5" font-weight="700" class="svg-red">インターディシプリナリー</text>
+  <text x="380" y="53" text-anchor="middle" fill="#9A3412" font-size="11">（多職種連携型：カンファレンス合議）</text>
+  <polygon points="380,76 310,150 450,150" fill="none" stroke="#EA580C" stroke-width="2"/>
+  <line x1="380" y1="76" x2="380" y2="150" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <circle cx="380" cy="78" r="17" fill="#EA580C"/><text x="380" y="83" text-anchor="middle" fill="#FFF" font-size="11" font-weight="700">医師</text>
+  <circle cx="310" cy="150" r="16" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><text x="310" y="154" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="700">PT</text>
+  <circle cx="380" cy="150" r="16" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><text x="380" y="154" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="700">OT</text>
+  <circle cx="450" cy="150" r="16" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/><text x="450" y="154" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="700">MSW</text>
+  <text x="380" y="192" text-anchor="middle" fill="#9A3412" font-size="11.5" font-weight="700">例：回復期リハ病棟・NST</text>
 
   <!-- Trans -->
   <rect x="516" y="12" width="234" height="196" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
   <text x="633" y="36" text-anchor="middle" fill="#B45309" font-size="13.5" font-weight="700" class="svg-red">トランスディシプリナリー</text>
   <text x="633" y="53" text-anchor="middle" fill="#92400E" font-size="11">（超職種型：役割開放ロールリリース）</text>
   <circle cx="633" cy="100" r="34" fill="#FDE68A" fill-opacity="0.65" stroke="#D97706" stroke-width="1.8"/>
-  <circle cx="603" cy="136" r="34" fill="#BBF7D0" fill-opacity="0.65" stroke="#16A34A" stroke-width="1.8"/>
-  <circle cx="663" cy="136" r="34" fill="#BFDBFE" fill-opacity="0.65" stroke="#2563EB" stroke-width="1.8"/>
+  <circle cx="603" cy="136" r="34" fill="#FFE4C4" fill-opacity="0.65" stroke="#EA580C" stroke-width="1.8"/>
+  <circle cx="663" cy="136" r="34" fill="#BFDBFE" fill-opacity="0.65" stroke="#EA580C" stroke-width="1.8"/>
   <text x="633" y="92" text-anchor="middle" fill="#78350F" font-size="11" font-weight="700">PT</text>
-  <text x="593" y="148" text-anchor="middle" fill="#14532D" font-size="11" font-weight="700">OT</text>
-  <text x="673" y="148" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">ST</text>
-  <text x="633" y="124" text-anchor="middle" fill="#CC0000" font-size="10.5" font-weight="700">共有</text>
+  <text x="593" y="148" text-anchor="middle" fill="#7C2D12" font-size="11" font-weight="700">OT</text>
+  <text x="673" y="148" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="700">ST</text>
+  <text x="633" y="124" text-anchor="middle" fill="#FF1F1F" font-size="10.5" font-weight="700">共有</text>
   <text x="633" y="192" text-anchor="middle" fill="#92400E" font-size="11.5">例：地域リハビリテーション</text>
 </svg>
 <figcaption>図2-1　多職種チームアプローチの3モデル比較</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>モデル名</th><th>特徴と具体例</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">マルチディシプリナリー</span>（多職種参加型）</td><td>一人の指示（医師等）のもと、各専門職が独立して役割を遂行。例：救急外来・手術室。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">インターディシプリナリー</span>（多職種連携型）</td><td>各専門職が<strong>カンファレンス等で協議・合議</strong>し、共通目標へ協働。例：NST・褥瘡対策チーム・リハ病棟。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">トランスディシプリナリー</span>（超職種型）</td><td>専門領域を超えて役割を横断的に共有（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">役割開放：ロールリリース</span>）。例：地域リハ。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">3. 社会制度の振り分け（介護保険 vs 障害者総合支援法）</h3><p class="sec-note">※ 選択肢に2つの法律のサービスが混ざって出ます。名前で見分けるのが最短ルート！</p><div class="table-wrap"><table class="study-table"><thead><tr><th>介護保険法のサービス（高齢者の介護・リハ）</th><th>障害者総合支援法のサービス（障害者の自立・就労）</th></tr></thead><tbody><tr><td class="col-key">・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">通所リハビリテーション（デイケア）</span> ★頻出<br>・通所介護（デイサービス）<br>・訪問リハビリテーション／訪問看護／訪問介護<br>・短期入所療養介護（ショートステイ）<br>・福祉用具貸与／住宅改修費支給（上限20万円）<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">介護老人保健施設（老健）</span>：在宅復帰・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">リハ重点</span>（要介護1〜5）<br>・介護老人福祉施設（特養）：生活の場（原則要介護3〜5）</td><td>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">生活介護</span><br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">自立訓練</span>（機能訓練・生活訓練）<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">就労移行支援</span>・就労継続支援<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">共同生活援助</span>（グループホーム）<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">地域定着支援</span>・地域移行支援<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">補装具費の支給</span>（義肢・装具・車いす等）</td></tr></tbody></table></div><ul class="study-list"><li><strong>介護保険の被保険者</strong>：第1号＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">65歳以上</span>、第2号＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">40〜64歳</span>（16の特定疾病が対象）。要介護認定の通知は申請から原則<span class="red-key" tabindex="0" role="button" aria-label="重要語句">30日以内</span>。</li><li><strong>地域包括ケアシステム</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">おおむね30分以内</span>にサービス提供できる日常生活圏域（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">中学校区</span>程度）。<span class="red-key" tabindex="0" role="button" aria-label="重要語句">地域包括支援センター</span>が核。自助・互助・共助・公助の4本柱。</li></ul></div><div class="sec-block"><h3 class="sec-h">4. 身体障害者福祉法に定める「身体障害」（5区分）</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>身体障害の5区分</th><th>ポイント</th></tr></thead><tbody><tr><td class="col-key">① <span class="red-key" tabindex="0" role="button" aria-label="重要語句">肢体不自由</span></td><td>上肢・下肢・体幹の障害、脳原性運動機能障害。<strong>障害者数が最も多い</strong>。</td></tr><tr><td class="col-key">② <span class="red-key" tabindex="0" role="button" aria-label="重要語句">内部障害</span>（7種類）</td><td><strong>増加率が最も高い</strong>。7種：①心臓 ②腎臓 ③呼吸器 ④膀胱・直腸 ⑤小腸 ⑥HIV免疫 ⑦肝臓。</td></tr><tr><td class="col-key">③ 視覚障害</td><td>視力・視野の永続的障害。</td></tr><tr><td class="col-key">④ 聴覚または平衡機能障害</td><td>聴力・平衡機能の障害。</td></tr><tr><td class="col-key">⑤ 音声・言語・そしゃく機能障害</td><td>発声・構音・嚥下・そしゃくの障害。</td></tr></tbody></table></div></div>
@@ -703,31 +801,31 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Aランク｜頻出（10年で9問・分類表暗記で確実得点）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>評価学はリハビリを始める前の「ものさし」です。国試では<strong>MMT（筋力）、FIM（ADL）、ブルンストローム・ステージ（片麻痺の回復段階）</strong>の3大スケールが圧倒的に狙われます。ここは理解というより<strong>「段階と基準の表をそのまま頭に入れる」</strong>だけで確実に1点が取れるおいしい分野です！</p>
             </div>
           <div class="sec-block"><h3 class="sec-h">1. MMT（徒手筋力テスト：Manual Muscle Testing）</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>段階</th><th>英語呼称</th><th>判定基準（国試の決め手）</th><th>対応する筋力増強法</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">5</span></td><td>Normal</td><td><strong>強い抵抗</strong>に抗して、全可動域を動かせる</td><td>抵抗自動運動</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">4</span></td><td>Good</td><td><strong>中等度（若干）の抵抗</strong>に抗して、全可動域を動かせる</td><td>抵抗自動運動</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">3</span></td><td>Fair</td><td>抵抗なし、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">重力に抗して</span>（抗重力位）全可動域を動かせる</td><td>自動運動</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">2</span><br>★超頻出！</td><td>Poor</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">重力を除いた肢位（除重力肢位）</span>で全可動域を動かせる<br>※例：膝関節伸展のMMT 2は<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">側臥位</span></strong>で評価！（第33回正答）</td><td>介助自動運動</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">1</span></td><td>Trace</td><td><strong>筋の収縮は触知できる</strong>が、関節運動は起こらない</td><td>筋機能再教育・バイオフィードバック</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">0</span></td><td>Zero</td><td>筋収縮がまったく認められない</td><td>筋機能再教育・低周波刺激</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">2. ROM（関節可動域）測定と形態計測</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>項目</th><th>測定肢位・計測ランドマーク</th></tr></thead><tbody><tr><td class="col-key">股関節 ROM（基本肢位）</td><td>屈曲・外転・内転（反対下肢挙上）＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">背臥位</span>／伸展＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">腹臥位</span>（第26回出題）。</td></tr><tr><td class="col-key">上肢長</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">肩峰</span> 〜 <span class="red-key" tabindex="0" role="button" aria-label="重要語句">橈骨茎状突起</span>（または中指先端）。</td></tr><tr><td class="col-key">下肢長</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">棘果長</span>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">上前腸骨棘</span> 〜 <span class="red-key" tabindex="0" role="button" aria-label="重要語句">内果</span>／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">転子果長</span>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">大転子</span> 〜 <span class="red-key" tabindex="0" role="button" aria-label="重要語句">外果</span>。</td></tr><tr><td class="col-key">四肢周径</td><td>上腕・前腕・下腿＝最大部／<span class="red-key" tabindex="0" role="button" aria-label="重要語句">大腿周径</span>＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">膝蓋骨上端から10cm</span>（小児5cm）。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">3. ADL評価：バーセル指数（BI）と FIM</h3><p class="beginner-only sec-lead"><strong>バーセル指数（BI）</strong>は「テストしたら<strong>できるADL</strong>（10項目・100点満点）」、<strong>FIM</strong>は「病棟や自宅で実際に<strong>しているADL</strong>（18項目・各7点・126点満点）」を評価します。国試では特に<strong>「FIMに含まれる項目・含まれない項目」</strong>が狙われます！</p><div class="table-wrap"><table class="study-table"><thead><tr><th>評価法</th><th>構成・満点</th><th>内訳（★FIMの18項目は必ず整理！）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">バーセル指数（BI）</span></td><td>10項目<br>0〜<span class="red-key" tabindex="0" role="button" aria-label="重要語句">100点</span><br>（できるADL）</td><td>食事／移乗／整容／トイレ動作／入浴／歩行／階段昇降／更衣／排便／排尿。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">FIM</span><br>（機能的自立度評価法）<br>★超頻出！</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">18項目</span><br>各7段階<br>18〜<span class="red-key" tabindex="0" role="button" aria-label="重要語句">126点</span><br>（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">しているADL</span>）</td><td><strong>■ 運動項目（13項目・91点満点）</strong><br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">セルフケア（6）</span>：食事、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">整容</span>、清拭、更衣（上）、更衣（下）、トイレ動作<br>・排泄管理（2）：排尿管理、排便管理<br>・移乗（3）：ベッド椅子車いす、トイレ、浴槽シャワー<br>・移動（2）：歩行・車いす、階段<br><strong>■ 認知項目（5項目・35点満点）</strong><br>・コミュニケーション（2）：理解、表出<br>・社会的認知（3）：社会的交流、問題解決、記憶</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">4. ブルンストローム・ステージ（BRS）と痙縮評価（MAS）</h3><p class="sec-note">※ 脳卒中片麻痺の回復段階を6段階で評価します。<strong>ステージⅡとⅢの文言の違い</strong>が第31・32回で2年連続出題！</p><figure class="diagram-box">
 <svg viewBox="0 0 740 215" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
-  <rect x="8" y="8" width="724" height="199" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="8" y="8" width="724" height="199" rx="12" fill="#FFFDFB" stroke="#FED7AA"/>
   <!-- 軸 -->
   <line x1="64" y1="168" x2="706" y2="168" stroke="#475569" stroke-width="2"/>
   <line x1="64" y1="24" x2="64" y2="168" stroke="#475569" stroke-width="2"/>
   <text x="36" y="98" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700" transform="rotate(-90 36,98)">痙縮の強さ</text>
   <!-- 痙縮の山カーブ -->
   <path d="M 110,164 C 175,164 235,112 315,44 C 395,44 460,104 545,144 C 600,162 645,165 668,166" fill="none" stroke="#DC2626" stroke-width="4"/>
-  <path d="M 110,164 C 175,164 235,112 315,44 C 395,44 460,104 545,144 C 600,162 645,165 668,166 L 668,168 L 110,168 Z" fill="#FEE2E2" fill-opacity="0.55"/>
+  <path d="M 110,164 C 175,164 235,112 315,44 C 395,44 460,104 545,144 C 600,162 645,165 668,166 L 668,168 L 110,168 Z" fill="#FFF0F0" fill-opacity="0.55"/>
   <!-- 6ステージのドットとラベル -->
-  <circle cx="110" cy="164" r="6" fill="#64748B"/><text x="110" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">Ⅰ 弛緩</text>
-  <circle cx="212" cy="118" r="7" fill="#DC2626"/><text x="212" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#CC0000" class="svg-red">Ⅱ 共同わずか</text>
+  <circle cx="110" cy="164" r="6" fill="#64748B"/><text x="110" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#292524">Ⅰ 弛緩</text>
+  <circle cx="212" cy="118" r="7" fill="#DC2626"/><text x="212" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#FF1F1F" class="svg-red">Ⅱ 共同わずか</text>
   <text x="212" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">痙縮出現(31回)</text>
 
-  <circle cx="315" cy="44" r="8" fill="#B91C1C"/><text x="315" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#CC0000" class="svg-red">Ⅲ 共同十分</text>
+  <circle cx="315" cy="44" r="8" fill="#B91C1C"/><text x="315" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#FF1F1F" class="svg-red">Ⅲ 共同十分</text>
   <rect x="258" y="16" width="116" height="20" rx="6" fill="#DC2626"/>
   <text x="316" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">痙縮MAX！(32回)</text>
 
-  <circle cx="430" cy="94" r="6" fill="#2563EB"/><text x="430" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8" class="svg-red">Ⅳ 分離一部</text>
-  <circle cx="548" cy="144" r="6" fill="#059669"/><text x="548" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#047857" class="svg-red">Ⅴ 分離主体</text>
+  <circle cx="430" cy="94" r="6" fill="#EA580C"/><text x="430" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#EA580C" class="svg-red">Ⅳ 分離一部</text>
+  <circle cx="548" cy="144" r="6" fill="#D97706"/><text x="548" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#047857" class="svg-red">Ⅴ 分離主体</text>
   <circle cx="662" cy="165" r="6" fill="#047857"/><text x="662" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Ⅵ ほぼ正常</text>
 </svg>
 <figcaption>図3-1　ブルンストローム・ステージ（Ⅰ〜Ⅵ）における痙縮と運動回復の推移</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>ステージ</th><th>運動の特徴</th><th>痙縮（筋緊張）の変化</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅰ</span></td><td>随意運動がまったくない</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">弛緩性麻痺</span></td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅱ</span> ★第31回</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">共同運動がわずかに出現</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">痙縮が出始める</span></td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅲ</span> ★第32回</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">十分な共同運動が出現</span>（関節運動を伴う）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">痙縮が最も強い</span></td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅳ</span></td><td>共同運動から外れた<span class="red-key" tabindex="0" role="button" aria-label="重要語句">分離運動が一部出現</span></td><td>痙縮が減少し始める</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅴ</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">分離運動が主体</span>となる</td><td>痙縮さらに減少</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅵ</span></td><td>ほぼ正常（協調運動も良好）</td><td>痙縮ほぼ消失</td></tr></tbody></table></div><ul class="study-list"><li><strong>共同運動パターン</strong>：屈筋共同運動＝上肢（肩挙上・後退・外転・外旋、肘屈曲、前腕回外）／伸筋共同運動＝下肢（股伸展・内転・内旋、膝伸展、足底屈・内反 → 脳卒中の<strong>ウェルニッケ・マン肢位</strong>に相当）。</li><li><strong>痙縮の程度を評価するスケール</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">Modified Ashworth Scale（MAS：モディファイド・アシュワース・スケール）</span>（0〜4の6段階）。</li></ul></div><div class="sec-block beginner-only"><h3 class="sec-h">5. 協調性テスト・心理検査（押さえ）</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>分類</th><th>代表検査とポイント</th></tr></thead><tbody><tr><td class="col-key">協調性テスト</td><td>指鼻テスト、拮抗運動反復テスト、踵膝（線引き）テスト、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ロンベルグテスト</span>（閉眼起立：深部感覚障害で陽性）。</td></tr><tr><td class="col-key">性格検査</td><td>質問紙法（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">YG性格検査</span>・MMPI）／投影法（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ロールシャッハテスト</span>・SCT）／作業検査法（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">内田クレペリン</span>）。</td></tr><tr><td class="col-key">知能・認知検査</td><td>成人＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">WAIS</span>、小児＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">WISC</span>・田中ビネー、認知症スクリーニング＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">MMSE</span>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">HDS-R（改訂長谷川式）</span>。</td></tr></tbody></table></div></div>
@@ -785,21 +883,21 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Aランク｜頻出（10年で10問・装具組合せ＆義肢が定番）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>治療学のなかでも、鍼灸国試で突出して狙われるのは<strong>「①末梢神経麻痺と装具の組合せ」「②能動義手・PTB下腿義足の特徴」「③杖・車いすの基本」</strong>です。細かい継手名や物理療法の深追いは不要！出るパーツを図と一緒にイメージで押さえましょう。</p>
             </div>
           <div class="sec-block"><h3 class="sec-h">1. 運動療法・物理療法の要点</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>治療法</th><th>種類・特徴と国試ポイント</th></tr></thead><tbody><tr><td class="col-key">筋力増強訓練</td><td>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">等尺性収縮</span>：関節運動を伴わず筋長一定。関節痛がある疾患（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">変形性膝関節症</span>・RA活動期）に適応。※<strong>血圧上昇</strong>に注意。<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">等張性収縮</span>：求心性（短縮）と遠心性（伸張）。<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">等速性収縮</span>：専用機器で角速度一定。</td></tr><tr><td class="col-key">代表的な治療体操</td><td>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">コッドマン（振り子）体操</span>：肩関節周囲炎（五十肩）<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ウィリアムス体操</span>（屈曲）・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">マッケンジー体操</span>（伸展）：腰痛<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">フレンケル体操</span>：小脳性・脊髄性運動失調<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">バージャー（Buerger-Allen）体操</span>：下肢末梢循環障害（閉塞性動脈硬化症など）</td></tr><tr><td class="col-key">物理療法の禁忌</td><td>・<strong>極超短波（マイクロ波）</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">体内金属</span>（人工関節など）・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">心臓ペースメーカー</span>・眼・生殖腺は<strong>絶対禁忌</strong>（第33回で人工骨頭術後に誤答選択肢として登場）。<br>・温熱療法全般：急性炎症・出血傾向・悪性腫瘍局所・感覚鈍麻部位に禁忌/注意。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">2. 装具と適応疾患（組合せ問題の超定番！）</h3><figure class="diagram-box">
 <svg viewBox="0 0 760 220" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
   <!-- 左：能動義手 -->
-  <rect x="10" y="12" width="234" height="196" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-  <text x="127" y="38" text-anchor="middle" fill="#1E3A8A" font-size="14" font-weight="700">能動義手（体内力源式）</text>
-  <text x="127" y="56" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="700">★担当：作業療法士（OT）</text>
-  <rect x="30" y="72" width="194" height="32" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
-  <text x="127" y="92" text-anchor="middle" fill="#1F2937" font-size="12">健側肩甲帯の動き</text>
-  <text x="127" y="118" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">▼ ハーネス ＋ ケーブル</text>
-  <rect x="30" y="128" width="194" height="34" rx="8" fill="#DBEAFE" stroke="#2563EB"/>
-  <text x="127" y="150" text-anchor="middle" fill="#1E3A8A" font-size="12.5" font-weight="700">手先具（フック）を開閉</text>
+  <rect x="10" y="12" width="234" height="196" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="127" y="38" text-anchor="middle" fill="#9A3412" font-size="14" font-weight="700">能動義手（体内力源式）</text>
+  <text x="127" y="56" text-anchor="middle" fill="#EA580C" font-size="11.5" font-weight="700">★担当：作業療法士（OT）</text>
+  <rect x="30" y="72" width="194" height="32" rx="8" fill="#FFFFFF" stroke="#FDBA74"/>
+  <text x="127" y="92" text-anchor="middle" fill="#292524" font-size="12">健側肩甲帯の動き</text>
+  <text x="127" y="118" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">▼ ハーネス ＋ ケーブル</text>
+  <rect x="30" y="128" width="194" height="34" rx="8" fill="#FFEDD5" stroke="#EA580C"/>
+  <text x="127" y="150" text-anchor="middle" fill="#9A3412" font-size="12.5" font-weight="700">手先具（フック）を開閉</text>
   <text x="127" y="188" text-anchor="middle" fill="#475569" font-size="11">※筋電義手＝体外力源式</text>
 
   <!-- 中：PTB式下腿義足 -->
@@ -807,23 +905,23 @@ body.compact-mode .study-table { font-size: 13px; }
   <text x="380" y="38" text-anchor="middle" fill="#991B1B" font-size="14" font-weight="700">下腿義足（PTB式 vs KBM式）</text>
   <text x="380" y="56" text-anchor="middle" fill="#B91C1C" font-size="11.5" font-weight="700">★第30回直接出題！</text>
   <rect x="278" y="70" width="204" height="62" rx="8" fill="#FFFFFF" stroke="#FCA5A5"/>
-  <text x="290" y="90" fill="#CC0000" font-size="13" font-weight="700" class="svg-red">● PTB式</text>
-  <text x="290" y="109" fill="#1F2937" font-size="11.8">・体重支持：<tspan fill="#CC0000" font-weight="700" class="svg-red">膝蓋靱帯</tspan></text>
-  <text x="290" y="125" fill="#1F2937" font-size="11.8">・懸垂方法：<tspan fill="#CC0000" font-weight="700" class="svg-red">カフベルト</tspan></text>
+  <text x="290" y="90" fill="#FF1F1F" font-size="13" font-weight="700" class="svg-red">● PTB式</text>
+  <text x="290" y="109" fill="#292524" font-size="11.8">・体重支持：<tspan fill="#FF1F1F" font-weight="700" class="svg-red">膝蓋靱帯</tspan></text>
+  <text x="290" y="125" fill="#292524" font-size="11.8">・懸垂方法：<tspan fill="#FF1F1F" font-weight="700" class="svg-red">カフベルト</tspan></text>
   <rect x="278" y="140" width="204" height="54" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
   <text x="290" y="159" fill="#92400E" font-size="12.5" font-weight="700">● KBM式</text>
-  <text x="290" y="177" fill="#1F2937" font-size="11.5">大腿骨顆部で懸垂（カフ不要）</text>
+  <text x="290" y="177" fill="#292524" font-size="11.5">大腿骨顆部で懸垂（カフ不要）</text>
 
   <!-- 右：生活期最多AFO -->
-  <rect x="516" y="12" width="234" height="196" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="633" y="38" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">頻出装具の早見ペア</text>
-  <text x="530" y="68" fill="#1F2937" font-size="12">● 脳卒中生活期最多</text>
-  <text x="544" y="86" fill="#CC0000" font-size="12.5" font-weight="700" class="svg-red">→ 短下肢装具（AFO）</text>
-  <text x="530" y="110" fill="#1F2937" font-size="12">● 橈骨神経麻痺（下垂手）</text>
-  <text x="544" y="128" fill="#CC0000" font-size="12.5" font-weight="700" class="svg-red">→ 手関節背屈装具</text>
-  <text x="530" y="152" fill="#1F2937" font-size="12">● 正中神経麻痺（猿手）</text>
-  <text x="544" y="170" fill="#CC0000" font-size="12.5" font-weight="700" class="svg-red">→ 短対立装具</text>
-  <text x="530" y="194" fill="#1F2937" font-size="12">● 尺骨神経→<tspan fill="#CC0000" font-weight="700" class="svg-red">虫様筋カフ</tspan></text>
+  <rect x="516" y="12" width="234" height="196" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="633" y="38" text-anchor="middle" fill="#92400E" font-size="14" font-weight="700">頻出装具の早見ペア</text>
+  <text x="530" y="68" fill="#292524" font-size="12">● 脳卒中生活期最多</text>
+  <text x="544" y="86" fill="#FF1F1F" font-size="12.5" font-weight="700" class="svg-red">→ 短下肢装具（AFO）</text>
+  <text x="530" y="110" fill="#292524" font-size="12">● 橈骨神経麻痺（下垂手）</text>
+  <text x="544" y="128" fill="#FF1F1F" font-size="12.5" font-weight="700" class="svg-red">→ 手関節背屈装具</text>
+  <text x="530" y="152" fill="#292524" font-size="12">● 正中神経麻痺（猿手）</text>
+  <text x="544" y="170" fill="#FF1F1F" font-size="12.5" font-weight="700" class="svg-red">→ 短対立装具</text>
+  <text x="530" y="194" fill="#292524" font-size="12">● 尺骨神経→<tspan fill="#FF1F1F" font-weight="700" class="svg-red">虫様筋カフ</tspan></text>
 </svg>
 <figcaption>図4-1　国試頻出の義肢（PTB式・能動義手）と装具マップ</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>装具名</th><th>適応疾患・症状（必ずセットで暗記！）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">短対立装具</span>（対立副子）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">正中神経麻痺</span>（母指対立不能・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">猿手</span>）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">手関節背屈装具</span>（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">コックアップスプリント</span>）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">橈骨神経麻痺</span>（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">下垂手</span>：第30回正答）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">虫様筋カフ</span>（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ナックルベンダー</span>）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">尺骨神経麻痺</span>（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">鷲手</span>：MP過伸展を矯正）。</td></tr><tr><td class="col-key">逆ナックルベンダー（トーマススプリント）</td><td>後骨間神経麻痺（下垂指）・橈骨神経麻痺。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">短下肢装具（AFO）</span> ★頻出！</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">脳卒中片麻痺の生活期</span>で最多使用（第30回正答）。<span class="red-key" tabindex="0" role="button" aria-label="重要語句">総腓骨神経麻痺</span>（下垂足・鶏歩）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">長下肢装具（KAFO）</span></td><td>脳卒中急性期の立位・歩行訓練、脊髄損傷（対麻痺）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">外側楔状足底板</span>（足底装具）</td><td>内側型<span class="red-key" tabindex="0" role="button" aria-label="重要語句">変形性膝関節症</span>（O脚の内側荷重を軽減）。</td></tr><tr><td class="col-key">軟性コルセット／ダーメンコルセット</td><td>腰椎椎間板ヘルニア・腰痛症・脊椎圧迫骨折。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">3. 義肢（義手・義足）の分類と代表構造</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>分類</th><th>種類・特徴（国試の決め手）</th></tr></thead><tbody><tr><td class="col-key">義手<br>※主に<span class="red-key" tabindex="0" role="button" aria-label="重要語句">作業療法士</span>が訓練を担当（第34回正答）</td><td>・<strong>装飾用義手</strong>：外観の回復が主目的。<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">能動義手（体内力源式）</span>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ハーネス</span>と<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ケーブル</span>を介して健側肩甲帯の動きを伝え、手先具（フック）を開閉する（第25・28回出題）。<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">筋電義手（体外力源式）</span>：残存筋の筋電位を拾いモーターで動かす。</td></tr><tr><td class="col-key">下腿義足<br>（下肢切断で最多）</td><td>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">PTB式下腿義足</span>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">膝蓋靱帯</span>で体重を支持し、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">カフベルト</span>で懸垂する（第30回正答）。<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">KBM式下腿義足</span>：大腿骨顆部を挟み込んで懸垂（カフベルト不要）。<br>・TSB式：シリコンライナー等で全面表面荷重。</td></tr><tr><td class="col-key">大腿義足</td><td>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">四辺形ソケット</span>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">坐骨結節</span>で体重を支持。<br>・坐骨収納型（IRC）ソケット：近年普及。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">4. 杖・車いす・自助具</h3><ul class="study-list"><li><strong>T字杖の長さ</strong>：立位で足先の前外側15cmに突き、肘関節が<span class="red-key" tabindex="0" role="button" aria-label="重要語句">20〜30°屈曲</span>する位置（目安：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">大転子の高さ</span>、または「身長÷2＋2〜3cm」）。<strong>健側</strong>の手で持つ。</li><li><strong>ロフストランドクラッチ</strong>：前腕カフとグリップで支える（握力低下・RA・ポリオなど）。</li><li><strong>車いす</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">リクライニング型</span>は<span class="red-key" tabindex="0" role="button" aria-label="重要語句">起立性低血圧</span>のある患者や長時間座位が困難な患者に用いる（第25回出題）。</li><li><strong>自助具の作製・選定</strong>：主に<span class="red-key" tabindex="0" role="button" aria-label="重要語句">作業療法士</span>が担当（太柄スプーン、ソックスエイド、ボタンエイド等）。</li></ul></div>
           
@@ -880,74 +978,74 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Aランク｜頻出（運動学全体で10年9問・第27回以降毎年出題）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>運動学は「てこ・重心・関節を動かす筋の作用」が柱です。計算問題は10年間ゼロなので数式は不要！<strong>「人体の重心は床から55％」「肩の内旋・外旋筋」「呼吸補助筋」「てこの3分類」</strong>を図とセットで暗記すれば確実に得点できます。</p>
             </div>
           <div class="sec-block"><h3 class="sec-h">1. 人体の「てこ」の3分類</h3><figure class="diagram-box">
 <svg viewBox="0 0 760 250" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
   <!-- 左半分：てこ3分類 -->
-  <rect x="8" y="8" width="380" height="234" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="198" y="32" text-anchor="middle" fill="#1B365D" font-size="14" font-weight="700">てこの3分類（真ん中＝「し・か・り」）</text>
+  <rect x="8" y="8" width="380" height="234" rx="12" fill="#FFFDFB" stroke="#FED7AA"/>
+  <text x="198" y="32" text-anchor="middle" fill="#C2410C" font-size="14" font-weight="700">てこの3分類（真ん中＝「し・か・り」）</text>
 
   <!-- 第1のてこ -->
-  <text x="24" y="72" fill="#1B365D" font-size="12.5" font-weight="700">第1のてこ</text>
-  <line x1="115" y1="68" x2="362" y2="68" stroke="#0F766E" stroke-width="4"/>
-  <polygon points="238,68 225,88 251,88" fill="#14B8A6"/>
-  <text x="238" y="60" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">支点（安定性）</text>
+  <text x="24" y="72" fill="#C2410C" font-size="12.5" font-weight="700">第1のてこ</text>
+  <line x1="115" y1="68" x2="362" y2="68" stroke="#C2410C" stroke-width="4"/>
+  <polygon points="238,68 225,88 251,88" fill="#F97316"/>
+  <text x="238" y="60" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">支点（安定性）</text>
   <text x="132" y="60" text-anchor="middle" fill="#334155" font-size="11">力点↓</text>
   <rect x="330" y="48" width="24" height="18" fill="#F59E0B"/>
   <text x="342" y="84" text-anchor="middle" fill="#334155" font-size="11">荷重点</text>
 
   <!-- 第2のてこ -->
-  <text x="24" y="138" fill="#1B365D" font-size="12.5" font-weight="700">第2のてこ</text>
-  <line x1="115" y1="134" x2="362" y2="134" stroke="#0F766E" stroke-width="4"/>
-  <polygon points="128,134 115,154 141,154" fill="#14B8A6"/>
+  <text x="24" y="138" fill="#C2410C" font-size="12.5" font-weight="700">第2のてこ</text>
+  <line x1="115" y1="134" x2="362" y2="134" stroke="#C2410C" stroke-width="4"/>
+  <polygon points="128,134 115,154 141,154" fill="#F97316"/>
   <text x="128" y="126" text-anchor="middle" fill="#334155" font-size="11">支点</text>
   <rect x="226" y="114" width="24" height="18" fill="#F59E0B"/>
-  <text x="238" y="152" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">荷重点（力学有利）</text>
+  <text x="238" y="152" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">荷重点（力学有利）</text>
   <text x="342" y="126" text-anchor="middle" fill="#334155" font-size="11">↑力点</text>
 
   <!-- 第3のてこ -->
-  <text x="24" y="204" fill="#1B365D" font-size="12.5" font-weight="700">第3のてこ</text>
-  <line x1="115" y1="200" x2="362" y2="200" stroke="#0F766E" stroke-width="4"/>
-  <polygon points="128,200 115,220 141,220" fill="#14B8A6"/>
+  <text x="24" y="204" fill="#C2410C" font-size="12.5" font-weight="700">第3のてこ</text>
+  <line x1="115" y1="200" x2="362" y2="200" stroke="#C2410C" stroke-width="4"/>
+  <polygon points="128,200 115,220 141,220" fill="#F97316"/>
   <text x="128" y="192" text-anchor="middle" fill="#334155" font-size="11">支点</text>
-  <text x="238" y="192" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">↑力点（スピード・最多）</text>
+  <text x="238" y="192" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">↑力点（スピード・最多）</text>
   <rect x="330" y="180" width="24" height="18" fill="#F59E0B"/>
   <text x="342" y="216" text-anchor="middle" fill="#334155" font-size="11">荷重点</text>
 
   <!-- 右半分：重心と重心線 -->
-  <rect x="400" y="8" width="352" height="234" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
-  <text x="576" y="32" text-anchor="middle" fill="#1E3A8A" font-size="14" font-weight="700">成人立位の重心と側面重心線</text>
+  <rect x="400" y="8" width="352" height="234" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <text x="576" y="32" text-anchor="middle" fill="#9A3412" font-size="14" font-weight="700">成人立位の重心と側面重心線</text>
   <!-- 垂直重心線 -->
-  <line x1="468" y1="48" x2="468" y2="226" stroke="#2563EB" stroke-width="3"/>
+  <line x1="468" y1="48" x2="468" y2="226" stroke="#EA580C" stroke-width="3"/>
   <!-- 人体シルエット簡易 -->
   <circle cx="470" cy="60" r="14" fill="#FED7AA" stroke="#C2410C" stroke-width="1.5"/>
   <rect x="459" y="76" width="20" height="58" rx="8" fill="#FED7AA" stroke="#C2410C" stroke-width="1.5"/>
   <line x1="468" y1="134" x2="466" y2="222" stroke="#C2410C" stroke-width="10" stroke-linecap="round" stroke-opacity="0.35"/>
   <!-- 重心点 -->
   <circle cx="468" cy="126" r="7" fill="#DC2626"/>
-  <text x="434" y="130" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">重心</text>
-  <text x="434" y="145" text-anchor="middle" fill="#CC0000" font-size="11.5" font-weight="700" class="svg-red">約55%</text>
+  <text x="434" y="130" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">重心</text>
+  <text x="434" y="145" text-anchor="middle" fill="#FF1F1F" font-size="11.5" font-weight="700" class="svg-red">約55%</text>
   <!-- 通過点ラベル -->
-  <circle cx="468" cy="60" r="3.5" fill="#1D4ED8"/><line x1="472" y1="60" x2="508" y2="60" stroke="#475569"/>
-  <text x="514" y="64" fill="#1F2937" font-size="12"><tspan fill="#CC0000" font-weight="700" class="svg-red">外耳道（耳垂）</tspan></text>
+  <circle cx="468" cy="60" r="3.5" fill="#EA580C"/><line x1="472" y1="60" x2="508" y2="60" stroke="#475569"/>
+  <text x="514" y="64" fill="#292524" font-size="12"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">外耳道（耳垂）</tspan></text>
 
-  <circle cx="468" cy="84" r="3.5" fill="#1D4ED8"/><line x1="472" y1="84" x2="508" y2="84" stroke="#475569"/>
-  <text x="514" y="88" fill="#1F2937" font-size="12">第2頸椎歯突起・肩峰</text>
+  <circle cx="468" cy="84" r="3.5" fill="#EA580C"/><line x1="472" y1="84" x2="508" y2="84" stroke="#475569"/>
+  <text x="514" y="88" fill="#292524" font-size="12">第2頸椎歯突起・肩峰</text>
 
   <circle cx="468" cy="126" r="3.5" fill="#DC2626"/><line x1="475" y1="126" x2="508" y2="126" stroke="#DC2626"/>
-  <text x="514" y="130" fill="#1F2937" font-size="12"><tspan fill="#CC0000" font-weight="700" class="svg-red">第2仙椎前方（55％）</tspan></text>
+  <text x="514" y="130" fill="#292524" font-size="12"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">第2仙椎前方（55％）</tspan></text>
 
-  <circle cx="468" cy="150" r="3.5" fill="#1D4ED8"/><line x1="472" y1="150" x2="508" y2="150" stroke="#475569"/>
-  <text x="514" y="154" fill="#1F2937" font-size="12"><tspan fill="#CC0000" font-weight="700" class="svg-red">股関節の後方</tspan>（大転子）</text>
+  <circle cx="468" cy="150" r="3.5" fill="#EA580C"/><line x1="472" y1="150" x2="508" y2="150" stroke="#475569"/>
+  <text x="514" y="154" fill="#292524" font-size="12"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">股関節の後方</tspan>（大転子）</text>
 
-  <circle cx="468" cy="184" r="3.5" fill="#1D4ED8"/><line x1="472" y1="184" x2="508" y2="184" stroke="#475569"/>
-  <text x="514" y="188" fill="#1F2937" font-size="12"><tspan fill="#CC0000" font-weight="700" class="svg-red">膝関節の前方</tspan></text>
+  <circle cx="468" cy="184" r="3.5" fill="#EA580C"/><line x1="472" y1="184" x2="508" y2="184" stroke="#475569"/>
+  <text x="514" y="188" fill="#292524" font-size="12"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">膝関節の前方</tspan></text>
 
-  <circle cx="468" cy="216" r="3.5" fill="#1D4ED8"/><line x1="472" y1="216" x2="508" y2="216" stroke="#475569"/>
-  <text x="514" y="220" fill="#1F2937" font-size="12"><tspan fill="#CC0000" font-weight="700" class="svg-red">足関節の前方</tspan>（外果前方）</text>
+  <circle cx="468" cy="216" r="3.5" fill="#EA580C"/><line x1="472" y1="216" x2="508" y2="216" stroke="#475569"/>
+  <text x="514" y="220" fill="#292524" font-size="12"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">足関節の前方</tspan>（外果前方）</text>
 </svg>
 <figcaption>図5-1　人体の「てこ」3分類（語呂：しっかり）と成人立位の重心・重心線</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>種類</th><th>真ん中にある点</th><th>特徴</th><th>人体での代表例</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">第1のてこ</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">支点</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">安定性</span>・平衡に有利</td><td>環椎後頭関節での頭部保持、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">中殿筋</span>による片脚立位、上腕三頭筋による肘伸展</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">第2のてこ</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">荷重点</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">力学的有利</span>（小さな力で大きな負荷を動かす）</td><td>下腿三頭筋による<span class="red-key" tabindex="0" role="button" aria-label="重要語句">つま先立ち</span>、腕橈骨筋による肘屈曲</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">第3のてこ</span><br>★人体に最多！</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">力点</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">スピード・可動域</span>に有利（力は多く要る）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">上腕二頭筋</span>による肘屈曲、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">三角筋</span>による肩外転、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">大腿四頭筋</span>による膝伸展、大腿二頭筋による膝屈曲</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">2. 立位姿勢の重心と重心線</h3><ul class="study-list"><li><strong>重心位置</strong>：成人正常立位では、床面から身長の<span class="red-key" tabindex="0" role="button" aria-label="重要語句">約55％</span>（55〜56％）の高さで、骨盤内の<span class="red-key" tabindex="0" role="button" aria-label="重要語句">第2仙椎のやや前方</span>にある（第33回正答）。※小児は頭が大きいため成人より<strong>高い</strong>。</li><li><strong>側面から見た重心線</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">外耳道（耳垂）</span> → 第2頸椎歯突起 → 肩峰 → 大転子（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">股関節の後方</span>）→ <span class="red-key" tabindex="0" role="button" aria-label="重要語句">膝関節の前方</span> → <span class="red-key" tabindex="0" role="button" aria-label="重要語句">足関節の前方</span>（外果のやや前方）。</li><li><strong>安定性の条件</strong>：支持基底面が広いほど、重心が低いほど、重心線が支持基底面の中心に近いほど安定する。</li></ul></div><div class="sec-block"><h3 class="sec-h">3. 国試で直撃する「関節運動と筋の作用」</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>テーマ</th><th>必ず覚える筋と作用（過去問出題実績）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">肩関節の回旋</span><br>★第31回正答</td><td>・<strong>内旋</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">肩甲下筋</span>、大胸筋、広背筋、大円筋<br>・<strong>外旋</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">棘下筋</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">小円筋</span>（ローテーターカフで後ろにつく2筋が外旋！）</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">股関節の外転</span></td><td>・主動作筋＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">中殿筋</span>（第25回MMT出題）。麻痺すると<span class="red-key" tabindex="0" role="button" aria-label="重要語句">トレンデレンブルグ徴候</span>陽性。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">スプーンで口に運ぶ動作</span><br>★第30回正答</td><td>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">前腕の回外</span> ＋ <span class="red-key" tabindex="0" role="button" aria-label="重要語句">手関節の屈曲（掌屈）</span>（実際に手でやってみると一発でわかる！）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">呼吸補助筋</span><br>★第27回出題</td><td>・<strong>吸気補助筋</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">胸鎖乳突筋</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">斜角筋</span>、僧帽筋、大胸筋（主動作筋は横隔膜・外肋間筋）。<br>・<strong>呼気筋</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">腹筋群</span>（腹直筋・腹斜筋・腹横筋）、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">内肋間筋</span>。</td></tr></tbody></table></div></div>
           
@@ -1004,39 +1102,39 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Aランク｜頻出（正常歩行3回＋異常歩行2回＋症例問題）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>歩行からは<strong>「①正常歩行の数字とルール（立脚60％・遊脚40％・二重支持期）」「②高齢者の歩行変化」「③異常歩行と原因疾患の組合せ」</strong>の3パターンが出題されます。図で歩行サイクルをイメージし、異常歩行9パターンを一覧表で完璧に結びつけましょう！</p>
             </div>
           <div class="sec-block"><h3 class="sec-h">1. 正常歩行の基本用語と歩行周期</h3><figure class="diagram-box">
 <svg viewBox="0 0 760 205" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
-  <rect x="8" y="8" width="744" height="189" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="380" y="32" text-anchor="middle" fill="#1B365D" font-size="14" font-weight="700">1歩行周期（1サイクル＝重複歩＝2歩分：右踵接地 → 次の右踵接地）</text>
+  <rect x="8" y="8" width="744" height="189" rx="12" fill="#FFFDFB" stroke="#FED7AA"/>
+  <text x="380" y="32" text-anchor="middle" fill="#C2410C" font-size="14" font-weight="700">1歩行周期（1サイクル＝重複歩＝2歩分：右踵接地 → 次の右踵接地）</text>
 
   <!-- 右足バー -->
-  <text x="48" y="75" text-anchor="middle" fill="#1F2937" font-size="12.5" font-weight="700">右足</text>
-  <rect x="82" y="52" width="390" height="36" rx="6" fill="#2563EB"/>
+  <text x="48" y="75" text-anchor="middle" fill="#292524" font-size="12.5" font-weight="700">右足</text>
+  <rect x="82" y="52" width="390" height="36" rx="6" fill="#EA580C"/>
   <text x="277" y="75" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">立脚相（約60％）</text>
-  <rect x="476" y="52" width="256" height="36" rx="6" fill="#93C5FD"/>
-  <text x="604" y="75" text-anchor="middle" fill="#1E3A8A" font-size="14" font-weight="700">遊脚相（約40％）</text>
+  <rect x="476" y="52" width="256" height="36" rx="6" fill="#FDBA74"/>
+  <text x="604" y="75" text-anchor="middle" fill="#9A3412" font-size="14" font-weight="700">遊脚相（約40％）</text>
 
   <!-- 左足バー -->
-  <text x="48" y="121" text-anchor="middle" fill="#1F2937" font-size="12.5" font-weight="700">左足</text>
-  <rect x="82" y="98" width="65" height="36" rx="6" fill="#059669"/>
+  <text x="48" y="121" text-anchor="middle" fill="#292524" font-size="12.5" font-weight="700">左足</text>
+  <rect x="82" y="98" width="65" height="36" rx="6" fill="#D97706"/>
   <text x="114" y="121" text-anchor="middle" fill="#FFF" font-size="11" font-weight="700">立脚</text>
-  <rect x="151" y="98" width="256" height="36" rx="6" fill="#A7F3D0"/>
-  <text x="279" y="121" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="700">遊脚相（約40％）</text>
-  <rect x="411" y="98" width="321" height="36" rx="6" fill="#059669"/>
+  <rect x="151" y="98" width="256" height="36" rx="6" fill="#FDE68A"/>
+  <text x="279" y="121" text-anchor="middle" fill="#92400E" font-size="13.5" font-weight="700">遊脚相（約40％）</text>
+  <rect x="411" y="98" width="321" height="36" rx="6" fill="#D97706"/>
   <text x="571" y="121" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">立脚相（約60％）</text>
 
   <!-- 両脚支持期ハイライト -->
-  <rect x="82" y="142" width="65" height="24" rx="5" fill="#FEE2E2" stroke="#DC2626"/>
-  <text x="114" y="158" text-anchor="middle" fill="#CC0000" font-size="10.5" font-weight="700" class="svg-red">両脚10%</text>
+  <rect x="82" y="142" width="65" height="24" rx="5" fill="#FFF0F0" stroke="#DC2626"/>
+  <text x="114" y="158" text-anchor="middle" fill="#FF1F1F" font-size="10.5" font-weight="700" class="svg-red">両脚10%</text>
 
-  <rect x="411" y="142" width="61" height="24" rx="5" fill="#FEE2E2" stroke="#DC2626"/>
-  <text x="441" y="158" text-anchor="middle" fill="#CC0000" font-size="10.5" font-weight="700" class="svg-red">両脚10%</text>
+  <rect x="411" y="142" width="61" height="24" rx="5" fill="#FFF0F0" stroke="#DC2626"/>
+  <text x="441" y="158" text-anchor="middle" fill="#FF1F1F" font-size="10.5" font-weight="700" class="svg-red">両脚10%</text>
 
-  <text x="415" y="185" text-anchor="middle" fill="#1F2937" font-size="12">★両脚支持期（二重支持期）は1周期に2回（計約20％）→ <tspan fill="#CC0000" font-weight="700" class="svg-red">0％になると走行！</tspan>（第32回正答）</text>
+  <text x="415" y="185" text-anchor="middle" fill="#292524" font-size="12">★両脚支持期（二重支持期）は1周期に2回（計約20％）→ <tspan fill="#FF1F1F" font-weight="700" class="svg-red">0％になると走行！</tspan>（第32回正答）</text>
 </svg>
 <figcaption>図6-1　正常歩行の1周期（重複歩＝2歩：立脚相60％・遊脚相40％・両脚支持期2回計20％）</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>項目</th><th>定義・数値（国試の決め手）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">1歩行周期（1サイクル）</span></td><td>一側の踵接地から<strong>次の同側の踵接地</strong>まで＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">重複歩</span>＝<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">2歩分</span></strong>（※1歩ではない！）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">立脚相</span> vs <span class="red-key" tabindex="0" role="button" aria-label="重要語句">遊脚相</span></td><td>立脚相（足が地面についている時期）＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">約60％</span>／遊脚相（足が浮いている時期）＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">約40％</span>。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">両脚支持期（二重支持期）</span></td><td>左右の立脚相が重なる時期。1周期に<strong>2回</strong>、合わせて<span class="red-key" tabindex="0" role="button" aria-label="重要語句">約20％</span>（15〜25％）。<br>歩行速度が上がるほど短くなり、<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">0％になると走行</span></strong>となる（第32回正答）。</td></tr><tr><td class="col-key">歩幅・歩隔・歩行率</td><td>・歩幅＝1歩の距離／重複歩距離＝2歩の距離<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">歩隔</span>＝左右の足の間隔（正常<strong>5〜10cm</strong>。広いほど安定）<br>・歩行率（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ケイデンス</span>）＝単位時間あたりの歩数（通常約110歩/分）</td></tr><tr><td class="col-key">関節の動きと重心</td><td>・<strong>股関節</strong>：1周期に屈曲・伸展<strong>1回</strong>／<strong>膝・足関節</strong>：1周期に屈曲・伸展（底背屈）<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">2回</span></strong>（膝の<span class="red-key" tabindex="0" role="button" aria-label="重要語句">double knee action</span>）。<br>・重心の上下・左右移動はともに<span class="red-key" tabindex="0" role="button" aria-label="重要語句">立脚中期</span>に最大となる。<br>・歩行エネルギー消費は<strong>至適速度（自由歩行速度）で最小</strong>（遅すぎても増える！）。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">2. 高齢者の正常歩行の特徴（若年者との違い）</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>減少・低下するもの</th><th>増加・延長するもの</th></tr></thead><tbody><tr><td class="col-key">・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">歩幅</span>の減少<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">歩行速度</span>の低下<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">骨盤回旋</span>の減少<br>・腕の振りの減少</td><td>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">両脚支持期（二重支持期）</span>の延長<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">歩隔</span>の増大（安定させるため）<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">前傾姿勢</span>の増強（第29回正答）</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">3. 異常歩行と原因疾患の一覧（組合せ問題の定番！）</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>異常歩行の名称</th><th>特徴</th><th>主な原因疾患（必ずペア暗記！）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">分回し歩行</span>（痙性片麻痺歩行）</td><td>麻痺側下肢を伸ばしたまま外側から回して振り出す</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">脳卒中片麻痺</span></td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">小刻み歩行・突進歩行・すくみ足</span></td><td>歩幅が狭く前傾姿勢で加速する、第一歩が出ない</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">パーキンソン病</span>（第34回正答）</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">はさみ脚歩行</span>（交叉性歩行）</td><td>股関節内転・内旋が強く両膝が擦れ合う</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">痙直型脳性麻痺</span>（両麻痺）</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">鶏歩</span>（下垂足歩行）</td><td>足首が上がらず、つま先が引っかからないよう膝を高く上げる</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">総腓骨神経麻痺</span>、シャルコー・マリー・トゥース病</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">トレンデレンブルグ歩行</span></td><td>片脚立位時に遊脚側の骨盤が沈下（または体幹を立脚側へ傾ける：デュシェンヌ歩行）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">中殿筋麻痺</span>、変形性股関節症、発育性股関節形成不全</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">動揺性歩行</span>（アヒル歩行）</td><td>両側中殿筋の筋力低下で腰を左右に振って歩く</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">進行性筋ジストロフィー</span>、両側中殿筋不全</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">酩酊歩行</span>（失調性歩行）</td><td>歩隔を広げ、酔っ払いのようにふらふら歩く</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">小脳障害</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">脊髄小脳変性症</span></td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">間欠跛行</span></td><td>しばらく歩くと下肢痛・しびれで休むと改善し、また歩ける</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">腰部脊柱管狭窄症</span>（前屈で軽快）、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">閉塞性動脈硬化症</span>（立ち止まるだけで軽快）</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">逃避性跛行</span></td><td>痛みを避けるため患側の立脚時間が極端に短くなる</td><td>下肢の疼痛（股関節炎・膝関節痛など）</td></tr></tbody></table></div></div>
           
@@ -1093,44 +1191,44 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Sランク｜必修・最重要（第26〜34回 9年連続出題・計9問！）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>脊髄損傷はリハビリテーション医学で<strong>不動の出題ランキング第1位（9年連続出題）</strong>です！特に<strong>「①残存高位（C4〜L3）とできる動作（とくにC5・C6・C7）」「②自律神経過反射の誘因と対応順」「③不完全損傷（中心性頸髄損傷）」「④高齢者の受傷原因」</strong>の4本柱を覚えれば、ほぼ確実に1点が手に入ります。</p>
             </div>
           <div class="sec-block"><h3 class="sec-h">1. 基礎知識・疫学・不完全損傷のタイプ</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>不完全損傷の型</th><th>障害部位と特徴（国試頻出）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">中心性頸髄損傷</span><br>★第32回正答</td><td>高齢者の頸椎過伸展損傷（転倒など）で最多。脊髄中心部の障害により、<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">下肢に比べて上肢の麻痺が重度</span></strong>になる。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">ブラウン・セカール症候群</span></td><td>脊髄の<strong>半側損傷</strong>。<span class="red-key" tabindex="0" role="button" aria-label="重要語句">同側</span>の運動麻痺・深部感覚障害 ＋ <span class="red-key" tabindex="0" role="button" aria-label="重要語句">対側</span>の温痛覚障害。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">前脊髄動脈症候群</span></td><td>脊髄前2/3の虚血。運動麻痺＋温痛覚障害を生じるが、後索が保たれるため<span class="red-key" tabindex="0" role="button" aria-label="重要語句">深部感覚は温存</span>される。</td></tr></tbody></table></div><ul class="study-list"><li><strong>疫学（第34回正答）</strong>：<strong>高齢者の外傷性脊髄損傷</strong>の原因で最も多いのは<span class="red-key" tabindex="0" role="button" aria-label="重要語句">転倒・転落</span>（若年者では交通事故・スポーツが多い）。好発部位は<strong>C5〜C6</strong>および<strong>胸腰椎移行部</strong>。</li><li><strong>麻痺のパターン</strong>：頸髄〜T1損傷＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">四肢麻痺</span>／胸髄（T2）以下＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">対麻痺</span>。受傷初期（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">脊髄ショック期</span>）は<span class="red-key" tabindex="0" role="button" aria-label="重要語句">弛緩性麻痺</span>、数週間〜数ヵ月で<span class="red-key" tabindex="0" role="button" aria-label="重要語句">痙性麻痺</span>へ移行。</li><li><strong>機能残存レベルの意味</strong>：「第6頸髄（C6）残存レベル」とは、<strong>C6まで機能が残っていて（MMT 3以上）、C7以下が麻痺している</strong>という意味！</li></ul></div><div class="sec-block"><h3 class="sec-h">2. 残存高位とKey muscle・獲得ADL（最重要暗記表！）</h3><figure class="diagram-box">
 <svg viewBox="0 0 760 275" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
-  <rect x="8" y="8" width="744" height="259" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="8" y="8" width="744" height="259" rx="12" fill="#FFFDFB" stroke="#FED7AA"/>
   <!-- 縦の脊髄バー -->
-  <rect x="26" y="24" width="68" height="228" rx="10" fill="#1B365D"/>
+  <rect x="26" y="24" width="68" height="228" rx="10" fill="#C2410C"/>
   <text x="60" y="47" text-anchor="middle" fill="#FFF" font-size="12.5" font-weight="700">C4</text>
   <text x="60" y="79" text-anchor="middle" fill="#FCA5A5" font-size="13" font-weight="700">C5 ★</text>
   <text x="60" y="111" text-anchor="middle" fill="#FCA5A5" font-size="13" font-weight="700">C6 ★</text>
   <text x="60" y="143" text-anchor="middle" fill="#FCA5A5" font-size="13" font-weight="700">C7 ★</text>
   <text x="60" y="175" text-anchor="middle" fill="#FFF" font-size="12.5" font-weight="700">C8-T1</text>
   <text x="60" y="207" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="700">Th6↑</text>
-  <text x="60" y="239" text-anchor="middle" fill="#93C5FD" font-size="12" font-weight="700">L3</text>
+  <text x="60" y="239" text-anchor="middle" fill="#FDBA74" font-size="12" font-weight="700">L3</text>
 
   <!-- 各レベルカード -->
   <rect x="106" y="26" width="632" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="118" y="45" fill="#1F2937" font-size="12.2"><tspan fill="#CC0000" font-weight="700" class="svg-red">横隔膜</tspan>｜人工呼吸器離脱の境界・顎操作電動車いす・ADL全介助</text>
+  <text x="118" y="45" fill="#292524" font-size="12.2"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">横隔膜</tspan>｜人工呼吸器離脱の境界・顎操作電動車いす・ADL全介助</text>
 
   <rect x="106" y="58" width="632" height="28" rx="6" fill="#FFF5F5" stroke="#FCA5A5"/>
-  <text x="118" y="77" fill="#1F2937" font-size="12.2"><tspan fill="#CC0000" font-weight="700" class="svg-red">三角筋・上腕二頭筋</tspan>｜<tspan fill="#CC0000" font-weight="700" class="svg-red">肩外転・肘屈曲</tspan>・BFOや自助具で食事（第31回）</text>
+  <text x="118" y="77" fill="#292524" font-size="12.2"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">三角筋・上腕二頭筋</tspan>｜<tspan fill="#FF1F1F" font-weight="700" class="svg-red">肩外転・肘屈曲</tspan>・BFOや自助具で食事（第31回）</text>
 
   <rect x="106" y="90" width="632" height="28" rx="6" fill="#FFF5F5" stroke="#FCA5A5"/>
-  <text x="118" y="109" fill="#1F2937" font-size="12.2"><tspan fill="#CC0000" font-weight="700" class="svg-red">長橈側手根伸筋</tspan>｜<tspan fill="#CC0000" font-weight="700" class="svg-red">手関節背屈</tspan>（腱固定作用でつまみ）・<tspan fill="#CC0000" font-weight="700" class="svg-red">移乗自立</tspan>・ノブ付き車いす（第29回）</text>
+  <text x="118" y="109" fill="#292524" font-size="12.2"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">長橈側手根伸筋</tspan>｜<tspan fill="#FF1F1F" font-weight="700" class="svg-red">手関節背屈</tspan>（腱固定作用でつまみ）・<tspan fill="#FF1F1F" font-weight="700" class="svg-red">移乗自立</tspan>・ノブ付き車いす（第29回）</text>
 
-  <rect x="106" y="122" width="632" height="28" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
-  <text x="118" y="141" fill="#1F2937" font-size="12.2"><tspan fill="#CC0000" font-weight="700" class="svg-red">上腕三頭筋</tspan>｜<tspan fill="#CC0000" font-weight="700" class="svg-red">肘伸展 → プッシュアップ可能！</tspan>＝車いすADLほぼ自立（第26・27回）</text>
+  <rect x="106" y="122" width="632" height="28" rx="6" fill="#FFF0F0" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="118" y="141" fill="#292524" font-size="12.2"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">上腕三頭筋</tspan>｜<tspan fill="#FF1F1F" font-weight="700" class="svg-red">肘伸展 → プッシュアップ可能！</tspan>＝車いすADLほぼ自立（第26・27回）</text>
 
   <rect x="106" y="154" width="632" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="118" y="173" fill="#1F2937" font-size="12.2"><tspan fill="#CC0000" font-weight="700" class="svg-red">深指屈筋・手内筋</tspan>｜手指屈曲が可能・普通型車いすでADL完全自立</text>
+  <text x="118" y="173" fill="#292524" font-size="12.2"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">深指屈筋・手内筋</tspan>｜手指屈曲が可能・普通型車いすでADL完全自立</text>
 
   <rect x="106" y="186" width="632" height="28" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
-  <text x="118" y="205" fill="#1F2937" font-size="12.2"><tspan fill="#CC0000" font-weight="700" class="svg-red">自律神経過反射の好発域（Th6以上）</tspan>｜誘因：膀胱充満・便秘 → 対応：①座位②誘因除去</text>
+  <text x="118" y="205" fill="#292524" font-size="12.2"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">自律神経過反射の好発域（Th6以上）</tspan>｜誘因：膀胱充満・便秘 → 対応：①座位②誘因除去</text>
 
-  <rect x="106" y="218" width="632" height="28" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
-  <text x="118" y="237" fill="#1F2937" font-size="12.2"><tspan fill="#CC0000" font-weight="700" class="svg-red">大腿四頭筋（膝伸展）</tspan>｜短下肢装具（AFO）＋杖で実用歩行（※Th12は長下肢装具）</text>
+  <rect x="106" y="218" width="632" height="28" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="118" y="237" fill="#292524" font-size="12.2"><tspan fill="#FF1F1F" font-weight="700" class="svg-red">大腿四頭筋（膝伸展）</tspan>｜短下肢装具（AFO）＋杖で実用歩行（※Th12は長下肢装具）</text>
 </svg>
 <figcaption>図7-1　脊髄損傷の残存高位（C4〜S1）と獲得できる動作・ADL目標（9年連続出題の核！）</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>残存高位</th><th>主な残存筋（Key muscle）</th><th>獲得できる動作・ADL目標</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">C3以上</span></td><td>顔面・胸鎖乳突筋・僧帽筋</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">人工呼吸器</span>が必要。環境制御装置による意思伝達。全介助。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">C4</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">横隔膜</span>・僧帽筋</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">人工呼吸器離脱の境界</span>。顎・呼気操作の電動車いす。ADL全介助。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">C5</span> ★第31回</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">三角筋</span>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">上腕二頭筋</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">肩関節外転</span>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">肘関節屈曲</span>が可能。<span class="red-key" tabindex="0" role="button" aria-label="重要語句">BFO</span>（バランス前腕装具）や自助具で食事。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">C6</span> ★第29回</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">長橈側手根伸筋</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">手関節背屈</span>が可能 → <strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">腱固定作用</span></strong>（テノデーシス）でつまみ動作。ノブ付き車いす駆動、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">移乗動作の自立</span>、自動車運転可。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">C7</span> ★第26・27回</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">上腕三頭筋</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">肘関節伸展</span>が可能 → <strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">プッシュアップが可能</span></strong> ＝ <strong>車いすADLがほぼ自立</strong>！</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">C8</span>〜T1</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">深指屈筋</span>・手内筋</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">手指の屈曲</span>が可能。普通型車いすでADL完全自立。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Th6以上</span></td><td>—</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">自律神経過反射</span>の好発域！</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Th12・L1</span></td><td>腹筋群・腸腰筋</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">長下肢装具（KAFO）</span>＋松葉杖で実用的な歩行が可能となる目安。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">L3</span>〜S1</td><td>L3:<span class="red-key" tabindex="0" role="button" aria-label="重要語句">大腿四頭筋</span> / L4:前脛骨筋 / L5:長母趾伸筋 / S1:下腿三頭筋</td><td>L3で膝伸展可 → <span class="red-key" tabindex="0" role="button" aria-label="重要語句">短下肢装具（AFO）</span>＋杖で実用歩行。S1で装具なし歩行可。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">3. 自律神経過反射と合併症・リスク管理</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>合併症</th><th>原因・症状・対応（国試で狙われるポイント）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">自律神経過反射</span><br>★第30・33回連続出題！</td><td>・<strong>対象</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">Th5〜6より上位</span>の脊髄損傷（腰髄損傷では起こらない！）。<br>・<strong>誘因</strong>：損傷高位より下の刺激。最多は<span class="red-key" tabindex="0" role="button" aria-label="重要語句">膀胱の充満</span>（尿閉・カテーテル閉塞）、次いで<span class="red-key" tabindex="0" role="button" aria-label="重要語句">便秘・宿便</span>、褥瘡、爪の食い込み。<br>・<strong>症状</strong>：発作性の<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">著しい血圧上昇</span></strong>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">徐脈</span>、拍動性頭痛、顔面紅潮、損傷高位より上の発汗、鼻閉。<br>・<strong>対応の順序</strong>：<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">①上体を起こす（座位）</span> → <span class="red-key" tabindex="0" role="button" aria-label="重要語句">②誘因の除去（導尿・摘便）</span> → <span class="red-key" tabindex="0" role="button" aria-label="重要語句">③下がらなければ降圧薬</span></strong>。<br>※放置すると<span class="red-key" tabindex="0" role="button" aria-label="重要語句">脳出血</span>や痙攣を合併しうる。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">起立性低血圧</span></td><td>高位損傷で交感神経調節が効かず座位で血圧低下。早期からギャッジアップ・斜面台訓練、腹帯・弾性ストッキング、リクライニング車いすで対応。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">褥瘡</span>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">異所性骨化</span></td><td>褥瘡は<strong>仙骨部・坐骨部</strong>に好発（2時間毎の体位変換・プッシュアップで予防）。異所性骨化は股・膝・肘の大関節に好発。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">膀胱直腸障害</span></td><td>脊髄排尿中枢は<strong>S2〜4</strong>。急性期は尿閉、回復期は尿路感染予防のため持続カテーテルから<span class="red-key" tabindex="0" role="button" aria-label="重要語句">清潔間欠導尿</span>へ移行。</td></tr></tbody></table></div></div>
           
@@ -1187,33 +1285,33 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：A〜Sランク｜頻出＋症例問題対策（10年で9問＋症例複数）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>脳血管障害（脳卒中）は要介護原因の上位であり、リハ医学の王道テーマです。国試の固定枠では<strong>「痙縮の特徴」「失語症の分類」「摂食嚥下の5期と誤嚥対策」「片麻痺の動作原則」</strong>が出題され、さらに午前末尾の<strong>症例問題</strong>で<strong>「左半側空間無視」「遂行機能障害」</strong>が狙われます！</p>
             </div>
           <div class="sec-block"><h3 class="sec-h">1. 脳卒中の基本・合併症・片麻痺の動作原則</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>項目</th><th>要点・国試で狙われるポイント</th></tr></thead><tbody><tr><td class="col-key">片麻痺の特徴</td><td>錐体交叉より上の障害なので病巣と<span class="red-key" tabindex="0" role="button" aria-label="重要語句">反対側</span>に片麻痺が出現。一般に下肢より<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">上肢</span></strong>の方が回復しにくい。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">痙縮</span> ★第32・34回</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">上位運動ニューロン（錐体路）障害</span>で出現（脳卒中・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">被殻出血</span>・脊髄損傷・脳性麻痺）。<br>特徴：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">折りたたみナイフ現象</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">深部腱反射亢進</span>、病的反射陽性（バビンスキー等）、<strong>関節可動域は制限</strong>される。<br>※ギラン・バレー症候群、腕神経叢麻痺、多発性筋炎は下位/筋障害のため<strong>痙縮は生じない！</strong></td></tr><tr><td class="col-key">主な合併症</td><td>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">肩手症候群</span>：無理なROMや介助ミス（誤用症候群）による肩〜手の疼痛・手指腫脹。<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">深部静脈血栓症（DVT）</span>：下肢腫脹→肺塞栓症リスク。<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">起立性低血圧</span>・褥瘡（仙骨部好発・2時間毎体位変換）・異所性骨化・大腿骨頸部骨折。</td></tr><tr><td class="col-key">片麻痺の動作原則<br>★第28回出題</td><td>・<strong>更衣</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">着患脱健</span>（着るときは<span class="red-key" tabindex="0" role="button" aria-label="重要語句">患側</span>から、脱ぐときは<span class="red-key" tabindex="0" role="button" aria-label="重要語句">健側</span>から）。<br>・<strong>階段</strong>：昇りは健手→<span class="red-key" tabindex="0" role="button" aria-label="重要語句">健足</span>→患足／降りは健手→<span class="red-key" tabindex="0" role="button" aria-label="重要語句">患足</span>→健足。<br>・<strong>杖歩行（3動作）</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">杖</span> → <span class="red-key" tabindex="0" role="button" aria-label="重要語句">患足</span> → <span class="red-key" tabindex="0" role="button" aria-label="重要語句">健足</span>。<br>・<strong>移乗</strong>：車いす・ベッドへは<span class="red-key" tabindex="0" role="button" aria-label="重要語句">健側</span>から近づいて乗り移る。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">2. 高次脳機能障害・失語症（症例問題でも頻出！）</h3><figure class="diagram-box">
 <svg viewBox="0 0 760 250" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
   <!-- 上段左：左半球と失語 -->
-  <rect x="8" y="8" width="444" height="148" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="230" y="30" text-anchor="middle" fill="#1B365D" font-size="13.5" font-weight="700">左大脳半球（優位半球）と失語症の責任病巣</text>
+  <rect x="8" y="8" width="444" height="148" rx="12" fill="#FFFDFB" stroke="#FED7AA"/>
+  <text x="230" y="30" text-anchor="middle" fill="#C2410C" font-size="13.5" font-weight="700">左大脳半球（優位半球）と失語症の責任病巣</text>
   <!-- 簡易脳シルエット -->
   <path d="M 62,126 C 46,96 68,46 135,44 C 198,42 248,66 244,104 C 242,130 212,140 176,136 C 150,134 138,144 114,142 C 88,140 70,136 62,126 Z" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
   <circle cx="106" cy="90" r="18" fill="#EF4444" fill-opacity="0.75"/>
   <text x="106" y="94" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="700">ブローカ</text>
-  <circle cx="182" cy="96" r="18" fill="#2563EB" fill-opacity="0.75"/>
+  <circle cx="182" cy="96" r="18" fill="#EA580C" fill-opacity="0.75"/>
   <text x="182" y="100" text-anchor="middle" fill="#FFF" font-size="9.5" font-weight="700">ウェルニッケ</text>
-  <path d="M 122,82 Q 145,58 170,82" fill="none" stroke="#059669" stroke-width="4" stroke-dasharray="4,2"/>
-  <text x="148" y="64" text-anchor="middle" fill="#065F46" font-size="10" font-weight="700">弓状束</text>
+  <path d="M 122,82 Q 145,58 170,82" fill="none" stroke="#D97706" stroke-width="4" stroke-dasharray="4,2"/>
+  <text x="148" y="64" text-anchor="middle" fill="#92400E" font-size="10" font-weight="700">弓状束</text>
   <!-- 右側解説 -->
-  <text x="260" y="62" fill="#1F2937" font-size="11.8">● <tspan fill="#CC0000" font-weight="700" class="svg-red">ブローカ失語</tspan>：非流暢・理解良好</text>
-  <text x="260" y="88" fill="#1F2937" font-size="11.8">● <tspan fill="#CC0000" font-weight="700" class="svg-red">ウェルニッケ失語</tspan>：流暢・理解障害</text>
-  <text x="260" y="114" fill="#1F2937" font-size="11.8">● <tspan fill="#CC0000" font-weight="700" class="svg-red">伝導失語</tspan>（弓状束）：復唱が障害</text>
-  <text x="260" y="140" fill="#1E40AF" font-size="11.5" font-weight="700">● 前頭葉→<tspan fill="#CC0000" class="svg-red">遂行機能障害</tspan>（手順可視化）</text>
+  <text x="260" y="62" fill="#292524" font-size="11.8">● <tspan fill="#FF1F1F" font-weight="700" class="svg-red">ブローカ失語</tspan>：非流暢・理解良好</text>
+  <text x="260" y="88" fill="#292524" font-size="11.8">● <tspan fill="#FF1F1F" font-weight="700" class="svg-red">ウェルニッケ失語</tspan>：流暢・理解障害</text>
+  <text x="260" y="114" fill="#292524" font-size="11.8">● <tspan fill="#FF1F1F" font-weight="700" class="svg-red">伝導失語</tspan>（弓状束）：復唱が障害</text>
+  <text x="260" y="140" fill="#9A3412" font-size="11.5" font-weight="700">● 前頭葉→<tspan fill="#FF1F1F" class="svg-red">遂行機能障害</tspan>（手順可視化）</text>
 
   <!-- 上段右：右半球＝左半側空間無視 -->
   <rect x="464" y="8" width="288" height="148" rx="12" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
   <text x="608" y="32" text-anchor="middle" fill="#991B1B" font-size="13.5" font-weight="700">右（劣位）大脳半球の損傷</text>
-  <text x="608" y="54" text-anchor="middle" fill="#CC0000" font-size="14" font-weight="700" class="svg-red">→ 左半側空間無視（USN）</text>
+  <text x="608" y="54" text-anchor="middle" fill="#FF1F1F" font-size="14" font-weight="700" class="svg-red">→ 左半側空間無視（USN）</text>
   <!-- 花の模写イメージ -->
   <circle cx="534" cy="100" r="10" fill="#FBBF24" stroke="#B45309"/>
   <circle cx="534" cy="82" r="8" fill="#FCA5A5"/><circle cx="534" cy="118" r="8" fill="#FCA5A5"/>
@@ -1223,16 +1321,16 @@ body.compact-mode .study-table { font-size: 13px; }
   <circle cx="672" cy="100" r="10" fill="#FBBF24" stroke="#B45309"/>
   <circle cx="672" cy="82" r="8" fill="#FCA5A5"/><circle cx="672" cy="118" r="8" fill="#FCA5A5"/>
   <circle cx="690" cy="100" r="8" fill="#FCA5A5"/>
-  <text x="672" y="144" text-anchor="middle" fill="#CC0000" font-size="11" font-weight="700">左側を描き落とす！</text>
+  <text x="672" y="144" text-anchor="middle" fill="#FF1F1F" font-size="11" font-weight="700">左側を描き落とす！</text>
 
   <!-- 下段：摂食嚥下5期 -->
-  <rect x="8" y="168" width="744" height="74" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
-  <text x="24" y="188" fill="#065F46" font-size="12" font-weight="700">摂食嚥下の5期モデル（第33回正答）</text>
-  <rect x="20" y="196" width="132" height="36" rx="6" fill="#FFFFFF" stroke="#10B981"/><text x="86" y="211" text-anchor="middle" fill="#CC0000" font-size="11.5" font-weight="700" class="svg-red">① 先行期</text><text x="86" y="226" text-anchor="middle" fill="#1F2937" font-size="10.5">食物を認識</text>
-  <rect x="166" y="196" width="132" height="36" rx="6" fill="#FFFFFF" stroke="#10B981"/><text x="232" y="211" text-anchor="middle" fill="#CC0000" font-size="11.5" font-weight="700" class="svg-red">② 準備期</text><text x="232" y="226" text-anchor="middle" fill="#1F2937" font-size="10.5">咀嚼・食塊形成</text>
-  <rect x="312" y="196" width="132" height="36" rx="6" fill="#FFFFFF" stroke="#10B981"/><text x="378" y="211" text-anchor="middle" fill="#CC0000" font-size="11.5" font-weight="700" class="svg-red">③ 口腔期</text><text x="378" y="226" text-anchor="middle" fill="#1F2937" font-size="10.5">舌で咽頭へ送る</text>
-  <rect x="458" y="196" width="132" height="36" rx="6" fill="#FEF3C7" stroke="#D97706"/><text x="524" y="211" text-anchor="middle" fill="#CC0000" font-size="11.5" font-weight="700" class="svg-red">④ 咽頭期</text><text x="524" y="226" text-anchor="middle" fill="#1F2937" font-size="10.5">嚥下反射・食道へ</text>
-  <rect x="604" y="196" width="136" height="36" rx="6" fill="#FFFFFF" stroke="#10B981"/><text x="672" y="211" text-anchor="middle" fill="#CC0000" font-size="11.5" font-weight="700" class="svg-red">⑤ 食道期</text><text x="672" y="226" text-anchor="middle" fill="#1F2937" font-size="10.5">蠕動で胃へ送る</text>
+  <rect x="8" y="168" width="744" height="74" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  <text x="24" y="188" fill="#92400E" font-size="12" font-weight="700">摂食嚥下の5期モデル（第33回正答）</text>
+  <rect x="20" y="196" width="132" height="36" rx="6" fill="#FFFFFF" stroke="#F59E0B"/><text x="86" y="211" text-anchor="middle" fill="#FF1F1F" font-size="11.5" font-weight="700" class="svg-red">① 先行期</text><text x="86" y="226" text-anchor="middle" fill="#292524" font-size="10.5">食物を認識</text>
+  <rect x="166" y="196" width="132" height="36" rx="6" fill="#FFFFFF" stroke="#F59E0B"/><text x="232" y="211" text-anchor="middle" fill="#FF1F1F" font-size="11.5" font-weight="700" class="svg-red">② 準備期</text><text x="232" y="226" text-anchor="middle" fill="#292524" font-size="10.5">咀嚼・食塊形成</text>
+  <rect x="312" y="196" width="132" height="36" rx="6" fill="#FFFFFF" stroke="#F59E0B"/><text x="378" y="211" text-anchor="middle" fill="#FF1F1F" font-size="11.5" font-weight="700" class="svg-red">③ 口腔期</text><text x="378" y="226" text-anchor="middle" fill="#292524" font-size="10.5">舌で咽頭へ送る</text>
+  <rect x="458" y="196" width="132" height="36" rx="6" fill="#FFF8E1" stroke="#D97706"/><text x="524" y="211" text-anchor="middle" fill="#FF1F1F" font-size="11.5" font-weight="700" class="svg-red">④ 咽頭期</text><text x="524" y="226" text-anchor="middle" fill="#292524" font-size="10.5">嚥下反射・食道へ</text>
+  <rect x="604" y="196" width="136" height="36" rx="6" fill="#FFFFFF" stroke="#F59E0B"/><text x="672" y="211" text-anchor="middle" fill="#FF1F1F" font-size="11.5" font-weight="700" class="svg-red">⑤ 食道期</text><text x="672" y="226" text-anchor="middle" fill="#292524" font-size="10.5">蠕動で胃へ送る</text>
 </svg>
 <figcaption>図8-1　失語症の責任病巣（左大脳半球）・左右半球の役割と、摂食嚥下の5期モデル</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>障害名</th><th>責任病巣</th><th>特徴と対応（国試の決め手）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">運動性（ブローカ）失語</span><br>★第29回正答</td><td>左前頭葉（ブローカ野）</td><td>発話が<span class="red-key" tabindex="0" role="button" aria-label="重要語句">非流暢</span>で言葉が出にくい、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">復唱障害</span>あり、<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">聴覚的理解は比較的良好</span></strong>。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">感覚性（ウェルニッケ）失語</span></td><td>左側頭葉（ウェルニッケ野）</td><td>流暢に話すが錯語が多く意味が通じない、<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">理解が強く障害</span></strong>される。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">伝導失語</span></td><td>弓状束（縁上回など）</td><td>発話は流暢・理解は良好だが、<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">復唱が選択的に強く障害</span></strong>される。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">左半側空間無視</span><br>★第25回出題</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">右（劣位）大脳半球</span><br>（頭頂葉）</td><td>視力はあるのに<strong>左半分</strong>の空間・食べ物・絵の左側を見落とす（図8-4）。<br>※失語症は左半球、半側空間無視は右半球！</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">遂行機能障害</span><br>★第34回症例出題</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">前頭葉</span></td><td>計画・段取りが立てられない（例：トイレに行くこと自体を忘れる）。<br>対応：<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">手順を目に見える形で示して一緒に確認する</span></strong>（※予定を毎日変えるのはNG）。</td></tr><tr><td class="col-key">失行（4種）</td><td>左頭頂葉・右頭頂葉等</td><td>麻痺がないのに合目的動作ができない（観念運動失行／観念失行／着衣失行／構成失行）。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">3. 摂食嚥下障害（5期モデルと誤嚥対策）</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>段階（5期）</th><th>内容（第33回でそのまま出題！）</th></tr></thead><tbody><tr><td class="col-key">① <span class="red-key" tabindex="0" role="button" aria-label="重要語句">先行期（認知期）</span></td><td>食物を目で見て<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">認識</span></strong>し、硬さや食べ方を判断して口へ運ぶ（第33回正答）。</td></tr><tr><td class="col-key">② <span class="red-key" tabindex="0" role="button" aria-label="重要語句">準備期</span></td><td>食物を<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">咀嚼して食塊を形成</span></strong>する。</td></tr><tr><td class="col-key">③ <span class="red-key" tabindex="0" role="button" aria-label="重要語句">口腔期</span></td><td>舌を使って食塊を口腔から<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">咽頭へ送り込む</span></strong>。</td></tr><tr><td class="col-key">④ <span class="red-key" tabindex="0" role="button" aria-label="重要語句">咽頭期</span></td><td><strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">嚥下反射</span></strong>により、食塊が咽頭から食道へ送られる（誤嚥が最も起こりやすい期！）。</td></tr><tr><td class="col-key">⑤ <span class="red-key" tabindex="0" role="button" aria-label="重要語句">食道期</span></td><td>食道の<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">蠕動運動</span></strong>により食塊が胃へ送られる。</td></tr></tbody></table></div><ul class="study-list"><li><strong>誤嚥対策（第29回）</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">口腔ケア</span>は<span class="red-key" tabindex="0" role="button" aria-label="重要語句">誤嚥性肺炎の予防</span>に有効。<strong>意識障害があるときは経口摂取を中止</strong>する。</li><li><strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">不顕性誤嚥（サイレントアスピレーション）</span></strong>：むせ（咳嗽反射）がなくても誤嚥していることがある（「むせなければ誤嚥なし」は誤り！）。</li><li><strong>職種と病巣</strong>：食物を用いる<strong>直接嚥下訓練</strong>は<span class="red-key" tabindex="0" role="button" aria-label="重要語句">言語聴覚士（ST）</span>（第32回）。<span class="red-key" tabindex="0" role="button" aria-label="重要語句">球麻痺</span>の病巣は<span class="red-key" tabindex="0" role="button" aria-label="重要語句">延髄</span>（第27回）、仮性球麻痺は両側大脳半球（皮質延髄路）。</li></ul></div>
           
@@ -1289,45 +1387,45 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Sランク｜必修（パーキンソン病10年で5問＋末梢神経・ALS）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>パーキンソン病は4大頻出疾患の1つ！出題の9割は<strong>「①四大徴候（前傾前屈姿勢・歯車現象）」「②ホーン・ヤール分類（とくにⅢ度）」「③外的手がかり（メトロノーム・線またぎ）を使った歩行訓練」</strong>に集中しています。あわせて上肢・下肢の末梢神経麻痺（変形と装具）もここで一気に整理しましょう！</p>
             </div>
           <div class="sec-block"><h3 class="sec-h">1. パーキンソン病の病態・四大徴候・姿勢</h3><ul class="study-list"><li><strong>病態</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">中脳黒質</span>の変性とレビー小体の出現により、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ドパミン</span>が減少して起こる大脳基底核（錐体外路）の進行性変性疾患。</li><li><strong>四大徴候</strong>：①<span class="red-key" tabindex="0" role="button" aria-label="重要語句">安静時振戦</span>（丸薬丸め様振戦） ②<span class="red-key" tabindex="0" role="button" aria-label="重要語句">筋強剛（固縮）</span>（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">歯車現象</span>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">鉛管現象</span>） ③<span class="red-key" tabindex="0" role="button" aria-label="重要語句">無動・寡動</span>（仮面様顔貌・小字症） ④<span class="red-key" tabindex="0" role="button" aria-label="重要語句">姿勢反射障害</span>（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">前傾前屈姿勢</span>：第30回正答）。</li><li><strong>歩行障害</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">小刻み歩行</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">すくみ足</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">突進歩行（加速歩行）</span>、方向転換の拙劣さ。</li><li><strong>歩行訓練の原則（第27・29・31回で反復出題！）</strong>：大脳基底核を迂回して運動を引き出す<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">外的手がかり（外的キュー）</span></strong>を与える！<br>・聴覚的キュー：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">メトロノームのリズム</span>（小刻み歩行改善：第29回正答）、号令、手拍子。<br>・視覚的キュー：床の横線をまたぐ（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">線またぎ訓練</span>：第31回正答）、レーザー杖。</li></ul></div><div class="sec-block"><h3 class="sec-h">2. ホーン・ヤール重症度分類と病期別リハビリ</h3><figure class="diagram-box">
 <svg viewBox="0 0 760 195" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
-  <rect x="8" y="8" width="744" height="179" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="380" y="32" text-anchor="middle" fill="#1B365D" font-size="14" font-weight="700">パーキンソン病：ホーン・ヤール分類 5ステップ（Ⅲ度が最頻出！）</text>
+  <rect x="8" y="8" width="744" height="179" rx="12" fill="#FFFDFB" stroke="#FED7AA"/>
+  <text x="380" y="32" text-anchor="middle" fill="#C2410C" font-size="14" font-weight="700">パーキンソン病：ホーン・ヤール分類 5ステップ（Ⅲ度が最頻出！）</text>
 
-  <rect x="20" y="46" width="132" height="86" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
-  <text x="86" y="68" text-anchor="middle" fill="#1E3A8A" font-size="14" font-weight="700">Ⅰ度</text>
-  <text x="86" y="89" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">一側性のみ</text>
+  <rect x="20" y="46" width="132" height="86" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="86" y="68" text-anchor="middle" fill="#9A3412" font-size="14" font-weight="700">Ⅰ度</text>
+  <text x="86" y="89" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">一側性のみ</text>
   <text x="86" y="110" text-anchor="middle" fill="#475569" font-size="11">軽微・運動習慣</text>
 
-  <rect x="166" y="46" width="132" height="86" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
-  <text x="232" y="68" text-anchor="middle" fill="#1E3A8A" font-size="14" font-weight="700">Ⅱ度</text>
-  <text x="232" y="89" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">両側性</text>
+  <rect x="166" y="46" width="132" height="86" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="232" y="68" text-anchor="middle" fill="#9A3412" font-size="14" font-weight="700">Ⅱ度</text>
+  <text x="232" y="89" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">両側性</text>
   <text x="232" y="110" text-anchor="middle" fill="#475569" font-size="11">姿勢反射障害なし</text>
 
-  <rect x="312" y="42" width="144" height="94" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.4"/>
+  <rect x="312" y="42" width="144" height="94" rx="10" fill="#FFF0F0" stroke="#DC2626" stroke-width="2.4"/>
   <text x="384" y="65" text-anchor="middle" fill="#991B1B" font-size="15" font-weight="700">Ⅲ度 ★最頻出</text>
-  <text x="384" y="86" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">姿勢反射障害あり</text>
-  <text x="384" y="105" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">日常生活は自立！</text>
+  <text x="384" y="86" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">姿勢反射障害あり</text>
+  <text x="384" y="105" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">日常生活は自立！</text>
   <text x="384" y="124" text-anchor="middle" fill="#7F1D1D" font-size="11">線またぎ・バランス訓練</text>
 
   <rect x="470" y="46" width="132" height="86" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
   <text x="536" y="68" text-anchor="middle" fill="#92400E" font-size="14" font-weight="700">Ⅳ度</text>
-  <text x="536" y="89" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">部分介助が必要</text>
+  <text x="536" y="89" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">部分介助が必要</text>
   <text x="536" y="110" text-anchor="middle" fill="#475569" font-size="11">環境整備・自助具</text>
 
-  <rect x="616" y="46" width="124" height="86" rx="8" fill="#F1F5F9" stroke="#94A3B8"/>
+  <rect x="616" y="46" width="124" height="86" rx="8" fill="#FFF5EB" stroke="#94A3B8"/>
   <text x="678" y="68" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">Ⅴ度</text>
-  <text x="678" y="89" text-anchor="middle" fill="#CC0000" font-size="12" font-weight="700" class="svg-red">車いす・寝たきり</text>
+  <text x="678" y="89" text-anchor="middle" fill="#FF1F1F" font-size="12" font-weight="700" class="svg-red">車いす・寝たきり</text>
   <text x="678" y="110" text-anchor="middle" fill="#475569" font-size="11">全介助・拘縮予防</text>
 
   <!-- 下段キュー説明 -->
-  <rect x="20" y="144" width="720" height="32" rx="8" fill="#ECFDF5" stroke="#10B981"/>
-  <text x="380" y="165" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">
-    歩行訓練の原則＝<tspan fill="#CC0000" class="svg-red">外的手がかり（外的キュー）</tspan>：聴覚（メトロノーム→小刻み歩行改善）／視覚（床の横線をまたぐ）
+  <rect x="20" y="144" width="720" height="32" rx="8" fill="#FFFBEB" stroke="#F59E0B"/>
+  <text x="380" y="165" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="700">
+    歩行訓練の原則＝<tspan fill="#FF1F1F" class="svg-red">外的手がかり（外的キュー）</tspan>：聴覚（メトロノーム→小刻み歩行改善）／視覚（床の横線をまたぐ）
   </text>
 </svg>
 <figcaption>図9-1　ホーン・ヤール重症度分類（Ⅰ〜Ⅴ）と外的手がかり（キュー）歩行訓練</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>ステージ</th><th>臨床症状（第33回でⅢ度が直接出題！）</th><th>リハビリの重点</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅰ度</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">一側性</span>のパーキンソニズムのみ。機能障害は軽微。</td><td>運動習慣の維持・ストレッチ</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅱ度</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">両側性</span>のパーキンソニズム。<strong>姿勢反射障害はない</strong>。</td><td>姿勢矯正・大きな動作の練習</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅲ度</span><br>★最頻出！</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">姿勢反射障害あり</span>（バランス不安定・転倒増加）。<br>しかし<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">日常生活に介助は不要（自立）</span></strong>！</td><td>バランス訓練、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">線またぎ訓練</span>、方向転換訓練、転倒予防</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅳ度</span></td><td>高度障害。起立・歩行はなんとか可能だが日常生活に<strong>部分介助</strong>が必要。</td><td>介助下動作訓練・住環境整備・自助具導入</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅴ度</span></td><td>介助なしでは<strong>車いすまたはベッド上生活（全介助）</strong>。</td><td>呼吸訓練・体位変換・拘縮/褥瘡予防・嚥下配慮</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">3. 末梢神経障害（萎縮筋・変形・装具のセット暗記）</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>神経麻痺</th><th>萎縮する主な筋</th><th>特徴的な変形</th><th>適応装具</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">正中神経麻痺</span></td><td>母指球筋</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">猿手</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">短対立装具</span>（対立副子）</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">尺骨神経麻痺</span></td><td>骨間筋・虫様筋（手内筋）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">鷲手</span>（フローマン徴候陽性）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">虫様筋カフ</span>（ナックルベンダー）</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">橈骨神経麻痺</span></td><td>前腕伸筋群</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">下垂手</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">手関節背屈装具</span>（コックアップ）</td></tr><tr><td class="col-key">後骨間神経麻痺</td><td>指伸筋（手関節背屈は可）</td><td>下垂指</td><td>逆ナックルベンダー</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">総腓骨神経麻痺</span></td><td>前脛骨筋・腓骨筋群</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">下垂足</span>（<span class="red-key" tabindex="0" role="button" aria-label="重要語句">鶏歩</span>）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">短下肢装具（AFO）</span></td></tr><tr><td class="col-key">長胸神経麻痺</td><td>前鋸筋</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">翼状肩甲</span></td><td>—（RA変形の誤答選択肢常連！）</td></tr></tbody></table></div></div><div class="sec-block beginner-only"><h3 class="sec-h">4. 神経難病（ALS・脊髄小脳変性症）の押さえ</h3><ul class="study-list"><li><strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">筋萎縮性側索硬化症（ALS）</span></strong>：上位・下位運動ニューロンが選択的に変性。<strong>陰性4徴候</strong>（感覚障害・眼球運動障害・膀胱直腸障害・褥瘡は起こりにくい）。人工呼吸器装着後はコミュニケーション機器・過用性筋力低下の予防（過負荷禁忌）。</li><li><strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">脊髄小脳変性症（SCD）</span></strong>：小脳性運動失調→<span class="red-key" tabindex="0" role="button" aria-label="重要語句">酩酊歩行</span>、構音障害。フレンケル体操・重錘負荷・環境整備。</li></ul></div>
@@ -1385,7 +1483,7 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Sランク｜必修・超頻出（第31〜34回 4年連続出題・計6問！）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>関節リウマチは<strong>直近4年連続で出題</strong>されており、しかも<strong>4年連続すべて「特徴的な関節変形」が問われています！</strong>とくに<strong>「環軸関節亜脱臼」「MP関節の尺側偏位」「スワンネック・ボタン穴変形」「外反膝（X脚）」</strong>と、選択肢に必ず混ざる<strong>「他疾患の変形」</strong>を対比表で丸暗記すれば、毎年確実に1点が取れます！</p>
             </div>
@@ -1396,24 +1494,24 @@ body.compact-mode .study-table { font-size: 13px; }
   <rect x="10" y="10" width="368" height="36" rx="12" fill="#DC2626"/>
   <rect x="10" y="32" width="368" height="14" fill="#DC2626"/>
   <text x="194" y="34" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">⭕ 関節リウマチ（RA）の特徴的変形</text>
-  <text x="26" y="68" fill="#1F2937" font-size="12.5">● 頸椎：<tspan fill="#CC0000" font-weight="700" class="svg-red">環軸関節亜脱臼</tspan>（★最頻出！）</text>
-  <text x="26" y="92" fill="#1F2937" font-size="12.5">● 手指：<tspan fill="#CC0000" font-weight="700" class="svg-red">MP関節の尺側偏位</tspan>（第33回）</text>
-  <text x="26" y="114" fill="#1F2937" font-size="12.5">　　　　<tspan fill="#CC0000" font-weight="700" class="svg-red">スワンネック変形・ボタン穴変形</tspan></text>
-  <text x="26" y="138" fill="#1F2937" font-size="12.5">● 手首：<tspan fill="#CC0000" font-weight="700" class="svg-red">掌側亜脱臼</tspan>（背側×）</text>
-  <text x="26" y="162" fill="#1F2937" font-size="12.5">● 　膝：<tspan fill="#CC0000" font-weight="700" class="svg-red">外反膝（X脚）</tspan>（O脚×）</text>
-  <text x="26" y="186" fill="#1F2937" font-size="12.5">● 　足：<tspan fill="#CC0000" font-weight="700" class="svg-red">外反母趾・扁平足・開張足・槌趾</tspan></text>
+  <text x="26" y="68" fill="#292524" font-size="12.5">● 頸椎：<tspan fill="#FF1F1F" font-weight="700" class="svg-red">環軸関節亜脱臼</tspan>（★最頻出！）</text>
+  <text x="26" y="92" fill="#292524" font-size="12.5">● 手指：<tspan fill="#FF1F1F" font-weight="700" class="svg-red">MP関節の尺側偏位</tspan>（第33回）</text>
+  <text x="26" y="114" fill="#292524" font-size="12.5">　　　　<tspan fill="#FF1F1F" font-weight="700" class="svg-red">スワンネック変形・ボタン穴変形</tspan></text>
+  <text x="26" y="138" fill="#292524" font-size="12.5">● 手首：<tspan fill="#FF1F1F" font-weight="700" class="svg-red">掌側亜脱臼</tspan>（背側×）</text>
+  <text x="26" y="162" fill="#292524" font-size="12.5">● 　膝：<tspan fill="#FF1F1F" font-weight="700" class="svg-red">外反膝（X脚）</tspan>（O脚×）</text>
+  <text x="26" y="186" fill="#292524" font-size="12.5">● 　足：<tspan fill="#FF1F1F" font-weight="700" class="svg-red">外反母趾・扁平足・開張足・槌趾</tspan></text>
 
   <!-- 右：他疾患のひっかけ -->
-  <rect x="392" y="10" width="358" height="195" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <rect x="392" y="10" width="358" height="195" rx="12" fill="#FFFDFB" stroke="#475569" stroke-width="2"/>
   <rect x="392" y="10" width="358" height="36" rx="12" fill="#475569"/>
   <rect x="392" y="32" width="358" height="14" fill="#475569"/>
   <text x="571" y="34" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">❌ 誤答の定番（RAではない他疾患！）</text>
-  <text x="408" y="68" fill="#1F2937" font-size="12.5">× <tspan font-weight="700">O脚（内反膝）</tspan> → 変形性膝関節症</text>
-  <text x="408" y="92" fill="#1F2937" font-size="12.5">× <tspan font-weight="700">内反尖足</tspan> → 脳卒中片麻痺・脳性麻痺</text>
-  <text x="408" y="116" fill="#1F2937" font-size="12.5">× <tspan font-weight="700">反張膝</tspan> → 脳卒中片麻痺・ポリオ</text>
-  <text x="408" y="140" fill="#1F2937" font-size="12.5">× <tspan font-weight="700">翼状肩甲</tspan> → 長胸神経麻痺・筋ジス</text>
-  <text x="408" y="164" fill="#1F2937" font-size="12.5">× <tspan font-weight="700">凹足</tspan> → シャルコー・マリー・トゥース病</text>
-  <text x="408" y="188" fill="#1F2937" font-size="12.5">× <tspan font-weight="700">下垂手・猿手・鷲手</tspan> → 橈骨・正中・尺骨</text>
+  <text x="408" y="68" fill="#292524" font-size="12.5">× <tspan font-weight="700">O脚（内反膝）</tspan> → 変形性膝関節症</text>
+  <text x="408" y="92" fill="#292524" font-size="12.5">× <tspan font-weight="700">内反尖足</tspan> → 脳卒中片麻痺・脳性麻痺</text>
+  <text x="408" y="116" fill="#292524" font-size="12.5">× <tspan font-weight="700">反張膝</tspan> → 脳卒中片麻痺・ポリオ</text>
+  <text x="408" y="140" fill="#292524" font-size="12.5">× <tspan font-weight="700">翼状肩甲</tspan> → 長胸神経麻痺・筋ジス</text>
+  <text x="408" y="164" fill="#292524" font-size="12.5">× <tspan font-weight="700">凹足</tspan> → シャルコー・マリー・トゥース病</text>
+  <text x="408" y="188" fill="#292524" font-size="12.5">× <tspan font-weight="700">下垂手・猿手・鷲手</tspan> → 橈骨・正中・尺骨</text>
 </svg>
 <figcaption>図10-1　関節リウマチ（RA）の特徴的変形 vs 選択肢に混ざる他疾患の変形（4年連続出題！）</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>部位</th><th>関節リウマチの特徴的な変形</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">頸椎</span><br>★超最頻出！</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">環軸関節（環軸椎）亜脱臼</span>（第29・31・32・34回で頻出！）。<br>※脊髄圧迫の危険があるため、<strong>頸部の過屈曲・過伸展・急激な回旋は禁忌</strong>。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">手指</span><br>★第33回正答</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">スワンネック変形</span>（PIP過伸展＋DIP屈曲）、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">ボタン穴変形</span>（PIP屈曲＋DIP過伸展）、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">MP関節の尺側偏位</span>、母指のZ変形。</td></tr><tr><td class="col-key">手関節</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">掌側亜脱臼</span>（※背側脱臼ではない！）、尺骨頭の背側突出（ピアノキーサイン）。</td></tr><tr><td class="col-key">肘・肩</td><td>屈曲拘縮。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">膝</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">外反膝（X脚）</span> ※<strong>O脚（内反膝）は変形性膝関節症！</strong></td></tr><tr><td class="col-key">足部</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">外反母趾</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">開張足</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">扁平足</span>、槌趾（ハンマートゥ）。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">3. 絶対に騙されない！「他疾患の変形」鑑別一覧</h3><p class="sec-note">※ 関節リウマチの問題では、以下の<strong>他疾患の変形</strong>が毎回誤答選択肢に並びます！</p><div class="table-wrap"><table class="study-table"><thead><tr><th>誤答選択肢によく出る変形</th><th>本当の原因疾患（RAではない！）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">内反尖足</span></td><td>脳卒中片麻痺、痙直型脳性麻痺</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">反張膝（back knee）</span></td><td>脳卒中片麻痺、ポリオ</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">翼状肩甲</span></td><td>長胸神経麻痺（前鋸筋）、筋ジストロフィー</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">O脚（内反膝）</span></td><td>変形性膝関節症（内側型）</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">凹足</span></td><td>シャルコー・マリー・トゥース病</td></tr><tr><td class="col-key">下垂手／猿手／鷲手</td><td>橈骨神経麻痺／正中神経麻痺／尺骨神経麻痺</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">4. スタインブロッカーClass分類とリハビリテーション</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>Class（機能分類）</th><th>日常生活のレベル</th></tr></thead><tbody><tr><td class="col-key">Class Ⅰ</td><td>不自由なく通常の日常生活ができる</td></tr><tr><td class="col-key">Class Ⅱ</td><td>普通の活動はなんとかできる</td></tr><tr><td class="col-key">Class Ⅲ</td><td>自分の身の回りのことはなんとかできる（職業・余暇に制限）</td></tr><tr><td class="col-key">Class Ⅳ</td><td>寝たきり、または車いすの生活（全介助）</td></tr></tbody></table></div><ul class="study-list"><li><strong>活動期（炎症が強い時期）</strong>：関節の<strong>安静と保護</strong>が優先。運動は関節に負担の少ない<span class="red-key" tabindex="0" role="button" aria-label="重要語句">等尺性運動</span>にとどめる。</li><li><strong>非活動期（炎症が落ち着いた時期）</strong>：ROM訓練・筋力強化・持久力訓練（負担の少ない<span class="red-key" tabindex="0" role="button" aria-label="重要語句">水中歩行</span>・サイクリング推奨）・温熱療法。</li><li><strong>関節保護の原則</strong>：大きな関節・体幹で支える、長時間の同一肢位を避ける、<strong>装具（スプリント）と自助具</strong>を活用する。</li></ul></div>
           
@@ -1470,7 +1568,7 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Aランク｜頻出（骨関節6問＋切断4問＝10年で10問）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>整形外科領域（脊髄損傷・RA以外）からは、<strong>「変形性膝関節症」「大腿骨頸部骨折」「胸郭出口症候群」</strong>および<strong>「切断と幻肢痛」</strong>が繰り返し出題されています。とくに<strong>断端包帯の目的</strong>や<strong>幻肢痛の4つの性質</strong>は、直近の第31・32・34回で頻出の鉄板ポイントです！</p>
             </div>
@@ -1529,42 +1627,42 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Aランク｜頻出（呼吸5問＋心臓4問＝10年で9問・毎年レベル）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>内部障害は<strong>「呼吸リハ」</strong>と<strong>「心臓リハ」</strong>の2本立てです。ここもパターンが完全に決まっています！呼吸は<strong>①閉塞性 vs 拘束性の振り分け ②ヒュー・ジョーンズ分類 ③呼吸法・排痰法</strong>、心臓は<strong>④適応 vs 禁忌 ⑤運動負荷の中止基準</strong>の5つの表を頭に入れれば満点が狙えます！</p>
             </div>
           <div class="sec-block"><h3 class="sec-h">1. 呼吸リハビリテーション（換気障害・H-J分類・手技）</h3><figure class="diagram-box">
 <svg viewBox="0 0 740 230" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
-  <rect x="8" y="8" width="724" height="214" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="8" y="8" width="724" height="214" rx="12" fill="#FFFDFB" stroke="#FED7AA"/>
   <!-- グラフ枠（左側） -->
-  <rect x="86" y="28" width="136" height="80" fill="#FEF3C7" stroke="#D97706" stroke-dasharray="4,3"/>
-  <rect x="222" y="28" width="136" height="80" fill="#DCFCE7" stroke="#16A34A" stroke-dasharray="4,3"/>
-  <rect x="86" y="108" width="136" height="80" fill="#F1F5F9" stroke="#64748B" stroke-dasharray="4,3"/>
-  <rect x="222" y="108" width="136" height="80" fill="#FEE2E2" stroke="#DC2626" stroke-dasharray="4,3"/>
+  <rect x="86" y="28" width="136" height="80" fill="#FFF8E1" stroke="#D97706" stroke-dasharray="4,3"/>
+  <rect x="222" y="28" width="136" height="80" fill="#FFF7ED" stroke="#EA580C" stroke-dasharray="4,3"/>
+  <rect x="86" y="108" width="136" height="80" fill="#FFF5EB" stroke="#64748B" stroke-dasharray="4,3"/>
+  <rect x="222" y="108" width="136" height="80" fill="#FFF0F0" stroke="#DC2626" stroke-dasharray="4,3"/>
 
-  <line x1="86" y1="22" x2="86" y2="188" stroke="#1F2937" stroke-width="2.4"/>
-  <line x1="86" y1="188" x2="368" y2="188" stroke="#1F2937" stroke-width="2.4"/>
+  <line x1="86" y1="22" x2="86" y2="188" stroke="#292524" stroke-width="2.4"/>
+  <line x1="86" y1="188" x2="368" y2="188" stroke="#292524" stroke-width="2.4"/>
 
-  <text x="46" y="42" text-anchor="middle" fill="#1F2937" font-size="12" font-weight="700">1秒率</text>
-  <text x="64" y="113" text-anchor="middle" fill="#CC0000" font-size="13" font-weight="700" class="svg-red">70%</text>
-  <text x="222" y="208" text-anchor="middle" fill="#CC0000" font-size="13" font-weight="700" class="svg-red">80%</text>
-  <text x="342" y="208" text-anchor="middle" fill="#1F2937" font-size="12" font-weight="700">％肺活量</text>
+  <text x="46" y="42" text-anchor="middle" fill="#292524" font-size="12" font-weight="700">1秒率</text>
+  <text x="64" y="113" text-anchor="middle" fill="#FF1F1F" font-size="13" font-weight="700" class="svg-red">70%</text>
+  <text x="222" y="208" text-anchor="middle" fill="#FF1F1F" font-size="13" font-weight="700" class="svg-red">80%</text>
+  <text x="342" y="208" text-anchor="middle" fill="#292524" font-size="12" font-weight="700">％肺活量</text>
 
   <text x="154" y="72" text-anchor="middle" fill="#92400E" font-size="14" font-weight="700" class="svg-red">拘束性</text>
-  <text x="290" y="72" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">正 常</text>
+  <text x="290" y="72" text-anchor="middle" fill="#9A3412" font-size="14" font-weight="700">正 常</text>
   <text x="154" y="152" text-anchor="middle" fill="#475569" font-size="14" font-weight="700">混合性</text>
   <text x="290" y="152" text-anchor="middle" fill="#991B1B" font-size="14" font-weight="700" class="svg-red">閉塞性</text>
 
   <!-- 右側：代表疾患まとめ -->
   <rect x="392" y="26" width="322" height="76" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.6"/>
-  <text x="406" y="48" fill="#CC0000" font-size="13" font-weight="700" class="svg-red">■ 閉塞性換気障害（1秒率 ＜ 70％）</text>
-  <text x="406" y="70" fill="#1F2937" font-size="12">・<tspan fill="#CC0000" font-weight="700" class="svg-red">COPD</tspan>（肺気腫・慢性気管支炎）</text>
-  <text x="406" y="90" fill="#1F2937" font-size="12">・<tspan fill="#CC0000" font-weight="700" class="svg-red">気管支喘息</tspan>（第34回）・DPB</text>
+  <text x="406" y="48" fill="#FF1F1F" font-size="13" font-weight="700" class="svg-red">■ 閉塞性換気障害（1秒率 ＜ 70％）</text>
+  <text x="406" y="70" fill="#292524" font-size="12">・<tspan fill="#FF1F1F" font-weight="700" class="svg-red">COPD</tspan>（肺気腫・慢性気管支炎）</text>
+  <text x="406" y="90" fill="#292524" font-size="12">・<tspan fill="#FF1F1F" font-weight="700" class="svg-red">気管支喘息</tspan>（第34回）・DPB</text>
 
   <rect x="392" y="114" width="322" height="82" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
   <text x="406" y="136" fill="#B45309" font-size="13" font-weight="700" class="svg-red">■ 拘束性換気障害（％肺活量 ＜ 80％）</text>
-  <text x="406" y="158" fill="#1F2937" font-size="12">・<tspan fill="#CC0000" font-weight="700" class="svg-red">間質性肺炎・肺線維症</tspan>（第31回）</text>
-  <text x="406" y="178" fill="#1F2937" font-size="12">・<tspan fill="#CC0000" font-weight="700" class="svg-red">高位頸髄損傷・筋ジス・重症筋無力症・肥満</tspan></text>
+  <text x="406" y="158" fill="#292524" font-size="12">・<tspan fill="#FF1F1F" font-weight="700" class="svg-red">間質性肺炎・肺線維症</tspan>（第31回）</text>
+  <text x="406" y="178" fill="#292524" font-size="12">・<tspan fill="#FF1F1F" font-weight="700" class="svg-red">高位頸髄損傷・筋ジス・重症筋無力症・肥満</tspan></text>
 </svg>
 <figcaption>図12-1　換気障害の分類グラフ（縦軸：1秒率 70％ ／ 横軸：％肺活量 80％）</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>換気障害の分類</th><th>判定基準</th><th>代表疾患（組合せ問題超頻出！第31・34回）</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">閉塞性換気障害</span><br>（息が吐きにくい）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">1秒率 ＜ 70％</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">COPD</span>（肺気腫・慢性気管支炎）、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">気管支喘息</span>（第34回正答）、びまん性汎細気管支炎（DPB）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">拘束性換気障害</span><br>（肺が広がりにくい）</td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">％肺活量 ＜ 80％</span></td><td><span class="red-key" tabindex="0" role="button" aria-label="重要語句">間質性肺炎・肺線維症</span>（第31回正答）、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">高位頸髄損傷</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">筋ジストロフィー</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">重症筋無力症</span>、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">高度肥満</span>、胸郭変形。</td></tr></tbody></table></div><div class="tbl-sub-title">■ ヒュー・ジョーンズ（Hugh-Jones）分類（呼吸困難の重症度：第30回正答）</div><div class="table-wrap"><table class="study-table"><thead><tr><th>度</th><th>内容（キーワードを暗記！）</th></tr></thead><tbody><tr><td class="col-key">Ⅰ度</td><td>同年齢の健常者と同様に労作・歩行・階段昇降ができる</td></tr><tr><td class="col-key">Ⅱ度</td><td>平地では同様に歩けるが、<strong>坂・階段は健常者並みにはできない</strong></td></tr><tr><td class="col-key">Ⅲ度</td><td>平地でも健常者並みには歩けないが、自分のペースなら<strong>1.6km以上</strong>歩ける</td></tr><tr><td class="col-key">Ⅳ度</td><td>休みながらでなければ<strong>50m以上</strong>歩けない</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">Ⅴ度</span> ★第30回</td><td><strong>会話・衣服の着脱でも息切れ</strong>がする。<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">息切れのため外出できない</span></strong></td></tr></tbody></table></div><div class="tbl-sub-title">■ 呼吸リハビリテーションの手技と目的（第28・29回）</div><div class="table-wrap"><table class="study-table"><thead><tr><th>手技</th><th>目的・やり方</th></tr></thead><tbody><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">口すぼめ呼吸</span></td><td>呼気時の<strong>気道内圧を高め、末梢気道の虚脱を防ぐ</strong>（COPDに有効）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">腹式（横隔膜）呼吸</span></td><td>呼吸補助筋を休ませ、一回換気量の増大・呼吸仕事量の軽減を図る。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">呼吸筋トレーニング</span></td><td>抵抗をかけた呼吸（<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">水の入ったビンを吹く</span></strong>：第29回正答、スレッショルド器具）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">体位ドレナージ</span>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">スクイージング</span>・ハフィング</td><td><strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">排痰</span></strong>（重力や呼気介助で痰を出しやすくする）。</td></tr><tr><td class="col-key">胸郭モビライゼーション</td><td>胸郭可動性の改善。</td></tr></tbody></table></div></div><div class="sec-block"><h3 class="sec-h">2. 心臓リハビリテーション（適応・禁忌・中止基準）</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>適応となる疾患（やってよい！）</th><th>禁忌となる疾患（絶対ダメ！第32・33回）</th></tr></thead><tbody><tr><td class="col-key">・安定した労作性狭心症<br>・急性心筋梗塞後（急性期脱出後）<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">冠動脈バイパス術（CABG）後</span>・弁膜症術後<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">慢性心不全</span>（安定期：NYHAⅠ〜Ⅲ度／第33回正答）<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">末梢動脈閉塞性疾患</span>（PAD）</td><td>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">不安定狭心症</span>（第32回正答）<br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">急性心筋炎</span>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">急性心膜炎</span><br>・<span class="red-key" tabindex="0" role="button" aria-label="重要語句">急性大動脈解離</span><br>・高度な大動脈弁狭窄症<br>・コントロール不良の不整脈・重症心不全（NYHAⅣ度）</td></tr></tbody></table></div><ul class="study-list"><li><strong>運動負荷試験の中止基準（第27回正答）</strong>：<span class="red-key" tabindex="0" role="button" aria-label="重要語句">チアノーゼ</span>、顔面蒼白、冷汗、意識障害、めまい・ふらつき、<span class="red-key" tabindex="0" role="button" aria-label="重要語句">血圧の低下</span>、著しいST変化、危険な不整脈、胸痛。</li><li><strong>運動処方の強度</strong>：Borg指数（自覚的運動強度）で<strong>11（楽である）〜13（ややきつい）</strong>、または嫌気性代謝閾値（AT）レベル。</li></ul></div>
           
@@ -1621,7 +1719,7 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Sランク｜必修（小児全体で10年10問・ほぼ毎年出題！）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>小児領域は<strong>「脳性麻痺」</strong>が10年で8問と圧倒的メイン！第34回では新たに<strong>「二分脊椎」</strong>も登場しました。脳性麻痺は<strong>「①定義（受胎〜生後4週・非進行性・永続的だが変化しうる）」「②病型（痙直型が最多）」「③痙直型の下肢変形（尖足・はさみ脚）」</strong>の3点を完璧にすれば確実に得点できます！</p>
             </div>
@@ -1680,36 +1778,36 @@ body.compact-mode .study-table { font-size: 13px; }
           </div>
           <div class="chapter-meta">▶ 出題目安：Aランク｜直近トレンド最重要（フレイル2年連続＋サルコペニア＋骨転移）</div>
           
-            <div class="callout callout-blue beginner-only">
+            <div class="callout callout-orange beginner-only">
               <div class="callout-title">💡 まずはここから！（初学者向けイメージ解説）</div>
               <p>いま国試で最もホットなのが高齢者領域です！とくに<strong>「改訂日本版フレイル基準（J-CHS 2020）の5項目」</strong>は<strong>第33回・第34回と2年連続でほぼ同じ形</strong>で出題されました。さらに<strong>サルコペニア</strong>（第26・29回）や<strong>がんの骨転移と病的骨折</strong>（第29回）も合わせて、最新トレンドを完全攻略しましょう！</p>
             </div>
           <div class="sec-block"><h3 class="sec-h">1. フレイル・ロコモ・サルコペニアの3大概念比較</h3><figure class="diagram-box">
 <svg viewBox="0 0 760 235" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
-  <rect x="8" y="8" width="744" height="219" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="8" y="8" width="744" height="219" rx="12" fill="#FFFDFB" stroke="#FED7AA"/>
   <!-- 左：包含関係ベン図 -->
-  <circle cx="178" cy="118" r="96" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
-  <text x="178" y="46" text-anchor="middle" fill="#1E3A8A" font-size="14" font-weight="700" class="svg-red">フレイル</text>
-  <text x="178" y="63" text-anchor="middle" fill="#1E40AF" font-size="10.5">身体＋精神心理＋社会的</text>
+  <circle cx="178" cy="118" r="96" fill="#FFEDD5" stroke="#EA580C" stroke-width="2"/>
+  <text x="178" y="46" text-anchor="middle" fill="#9A3412" font-size="14" font-weight="700" class="svg-red">フレイル</text>
+  <text x="178" y="63" text-anchor="middle" fill="#9A3412" font-size="10.5">身体＋精神心理＋社会的</text>
 
   <circle cx="178" cy="142" r="64" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>
-  <text x="178" y="102" text-anchor="middle" fill="#1F2937" font-size="13" font-weight="700" class="svg-red">ロコモ</text>
+  <text x="178" y="102" text-anchor="middle" fill="#292524" font-size="13" font-weight="700" class="svg-red">ロコモ</text>
   <text x="178" y="117" text-anchor="middle" fill="#475569" font-size="10">運動器・移動機能</text>
 
-  <ellipse cx="178" cy="166" rx="50" ry="32" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
-  <text x="178" y="162" text-anchor="middle" fill="#CC0000" font-size="12.5" font-weight="700" class="svg-red">サルコペニア</text>
+  <ellipse cx="178" cy="166" rx="50" ry="32" fill="#FFF0F0" stroke="#DC2626" stroke-width="2"/>
+  <text x="178" y="162" text-anchor="middle" fill="#FF1F1F" font-size="12.5" font-weight="700" class="svg-red">サルコペニア</text>
   <text x="178" y="178" text-anchor="middle" fill="#991B1B" font-size="10">骨格筋量減少が必須</text>
 
   <!-- 右：J-CHS 5項目 vs ダミー4項目 -->
-  <rect x="304" y="22" width="432" height="122" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="320" y="44" fill="#065F46" font-size="13.5" font-weight="700">⭕ 改訂日本版フレイル基準（J-CHS 2020）5項目 ★2年連続！</text>
-  <text x="324" y="68" fill="#1F2937" font-size="12.5">① <tspan fill="#CC0000" font-weight="700" class="svg-red">体重減少</tspan>（6ヵ月で2kg以上）　② <tspan fill="#CC0000" font-weight="700" class="svg-red">筋力低下</tspan>（握力）</text>
-  <text x="324" y="92" fill="#1F2937" font-size="12.5">③ <tspan fill="#CC0000" font-weight="700" class="svg-red">疲労感</tspan>　　④ <tspan fill="#CC0000" font-weight="700" class="svg-red">歩行速度低下</tspan>（＜1.0m/秒）</text>
-  <text x="324" y="116" fill="#1F2937" font-size="12.5">⑤ <tspan fill="#CC0000" font-weight="700" class="svg-red">身体活動量低下</tspan>　（※3項目以上でフレイル判定）</text>
+  <rect x="304" y="22" width="432" height="122" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="320" y="44" fill="#92400E" font-size="13.5" font-weight="700">⭕ 改訂日本版フレイル基準（J-CHS 2020）5項目 ★2年連続！</text>
+  <text x="324" y="68" fill="#292524" font-size="12.5">① <tspan fill="#FF1F1F" font-weight="700" class="svg-red">体重減少</tspan>（6ヵ月で2kg以上）　② <tspan fill="#FF1F1F" font-weight="700" class="svg-red">筋力低下</tspan>（握力）</text>
+  <text x="324" y="92" fill="#292524" font-size="12.5">③ <tspan fill="#FF1F1F" font-weight="700" class="svg-red">疲労感</tspan>　　④ <tspan fill="#FF1F1F" font-weight="700" class="svg-red">歩行速度低下</tspan>（＜1.0m/秒）</text>
+  <text x="324" y="116" fill="#292524" font-size="12.5">⑤ <tspan fill="#FF1F1F" font-weight="700" class="svg-red">身体活動量低下</tspan>　（※3項目以上でフレイル判定）</text>
 
   <rect x="304" y="156" width="432" height="56" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
   <text x="320" y="178" fill="#991B1B" font-size="12.5" font-weight="700">❌ 含まれない定番ダミー選択肢（第33・34回連続！）</text>
-  <text x="320" y="199" fill="#CC0000" font-size="12.5" font-weight="700" class="svg-red">骨密度低下（骨量減少）・視力低下・聴力低下・認知機能低下</text>
+  <text x="320" y="199" fill="#FF1F1F" font-size="12.5" font-weight="700" class="svg-red">骨密度低下（骨量減少）・視力低下・聴力低下・認知機能低下</text>
 </svg>
 <figcaption>図14-1　フレイル・ロコモ・サルコペニアの包含関係と、改訂日本版フレイル基準（J-CHS 5項目）</figcaption></figure><div class="table-wrap"><table class="study-table"><thead><tr><th>項目</th><th>フレイル（改訂日本版J-CHS）</th><th>ロコモ（ロコモティブシンドローム）</th><th>サルコペニア（AWGS 2019）</th></tr></thead><tbody><tr><td class="col-key">何を見る？</td><td>加齢に伴う<strong>心身の脆弱性</strong>（身体的＋精神心理的＋社会的要素を含む。可逆性あり！）</td><td>運動器障害による<strong>移動機能の低下</strong></td><td><strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">骨格筋量の減少</span>（必須！）</strong>＋筋力または身体機能の低下</td></tr><tr><td class="col-key">評価項目<br>★超頻出！</td><td><strong>■ 5項目（必ず丸暗記！）</strong><br>① <span class="red-key" tabindex="0" role="button" aria-label="重要語句">体重減少</span>（6ヵ月で2kg以上）<br>② <span class="red-key" tabindex="0" role="button" aria-label="重要語句">筋力低下</span>（握力：男＜28kg、女＜18kg）<br>③ <span class="red-key" tabindex="0" role="button" aria-label="重要語句">疲労感</span>（わけもなく疲れた）<br>④ <span class="red-key" tabindex="0" role="button" aria-label="重要語句">歩行速度低下</span>（＜1.0m/秒）<br>⑤ <span class="red-key" tabindex="0" role="button" aria-label="重要語句">身体活動量低下</span></td><td>① 立ち上がりテスト<br>② 2ステップテスト<br>③ ロコモ25</td><td>・<strong>筋力</strong>：握力（男＜28kg、女＜18kg）<br>・<strong>身体機能</strong>：歩行速度（＜1.0m/s）、5回立ち上がり、SPPB<br>・<strong>骨格筋量</strong>：DXA・BIA</td></tr><tr><td class="col-key">判定・分類</td><td>0項目＝健常（ロバスト）<br>1〜2項目＝プレフレイル<br><strong>3項目以上＝フレイル</strong></td><td>ロコモ度1〜3で判定</td><td>低骨格筋量＋（低筋力 or 低身体機能）＝サルコペニア<br>・<strong>原発性</strong>＝<span class="red-key" tabindex="0" role="button" aria-label="重要語句">加齢</span>のみ（第29回正答）<br>・<strong>二次性</strong>＝廃用・低栄養・疾患（悪性腫瘍等）</td></tr></tbody></table></div></div><div class="sec-block beginner-only"><h3 class="sec-h">2. 廃用症候群・骨粗鬆症・認知症の要点</h3><ul class="study-list"><li><strong>廃用症候群</strong>：安静臥床・不活動で生じる二次障害（筋萎縮・関節拘縮・骨萎縮・起立性低血圧・深部静脈血栓症・沈下性肺炎・褥瘡・せん妄）。予防は早期離床！</li><li><strong>骨粗鬆症</strong>：高齢女性に多い。4大脆弱性骨折＝椎体（圧迫骨折）・大腿骨近位部・橈骨遠位端・上腕骨近位部。</li><li><strong>認知症</strong>：アルツハイマー型が最多。記憶障害などの中核症状＋徘徊・妄想などの<strong>BPSD（行動・心理症状）</strong>。非薬物療法（回想法・現実見当識訓練・運動療法）が重要。</li></ul></div><div class="sec-block"><h3 class="sec-h">3. がんのリハビリテーション（4病期・骨転移・リスク管理）</h3><div class="table-wrap"><table class="study-table"><thead><tr><th>項目</th><th>要点（新教科書＆過去問対応）</th></tr></thead><tbody><tr><td class="col-key">がんリハの4病期<br>（Dietz分類）</td><td>① <strong>予防的</strong>（診断直後・術前〜合併症予防） ② <strong>回復的</strong>（機能回復・社会復帰） ③ <strong>維持的</strong>（機能維持・ADL自立） ④ <strong>緩和的</strong>（QOL維持・症状緩和）。</td></tr><tr><td class="col-key"><span class="red-key" tabindex="0" role="button" aria-label="重要語句">転移性骨腫瘍（骨転移）</span><br>★第29回正答</td><td>がんの骨転移（とくに<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">転移性脊椎腫瘍</span></strong>）では、<strong><span class="red-key" tabindex="0" role="button" aria-label="重要語句">病的骨折</span></strong>や脊髄圧迫麻痺に十分注意してリハビリを行う必要がある！<br>※溶骨型（肺・乳・頭頸部がんで多い）は骨折リスクが高い。前立腺がんは造骨型が多い。</td></tr><tr><td class="col-key">骨髄抑制時の負荷目安</td><td>血小板5万/μL以下＝低負荷筋力訓練／2〜3万/μL＝セルフケアのみ／2万/μL以下＝必要最小限（出血リスク管理）。</td></tr></tbody></table></div></div>
           
@@ -1789,8 +1887,11 @@ body.compact-mode .study-table { font-size: 13px; }
   const body = document.body;
   const redBtn = document.getElementById('redSheetBtn');
   const heroRedBtn = document.getElementById('heroRedBtn');
+  const heroFilmBtn = document.getElementById('heroFilmBtn');
   const filmBtn = document.getElementById('filmBtn');
   const redFilm = document.getElementById('redFilm');
+  const redFilmBar = document.getElementById('redFilmBar');
+  const redFilmResize = document.getElementById('redFilmResize');
   const filmClose = document.getElementById('filmClose');
   const modeBtn = document.getElementById('modeBtn');
   const resetRevealBtn = document.getElementById('resetRevealBtn');
@@ -1799,32 +1900,28 @@ body.compact-mode .study-table { font-size: 13px; }
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('backdrop');
 
-  // --- 赤シート ON/OFF ---
+  // --- 一括マスク（タップめくり） ON/OFF ---
   function setRedSheet(on) {
     body.classList.toggle('red-sheet-on', on);
     redBtn.classList.toggle('active', on);
-    redBtn.textContent = on ? '🟥 赤シート ON' : '🟥 赤シート OFF';
+    redBtn.textContent = on ? '🟥 一括マスク ON' : '🟥 一括マスク OFF';
     if (heroRedBtn) {
-      heroRedBtn.textContent = on ? '✅ 赤シート ON中（赤枠をタップでめくる）' : '🟥 赤シートをONにして暗記スタート';
+      heroRedBtn.textContent = on ? '✅ 一括マスク ON中（タップでめくる）' : '🟥 一括マスク（タップめくり）';
     }
     localStorage.setItem('reha_red_sheet', on ? '1' : '0');
   }
   redBtn.addEventListener('click', () => setRedSheet(!body.classList.contains('red-sheet-on')));
   if (heroRedBtn) heroRedBtn.addEventListener('click', () => setRedSheet(!body.classList.contains('red-sheet-on')));
 
-  // キーボード R で赤シート切替（検索入力中は除く）
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 'r' || e.key === 'R') setRedSheet(!body.classList.contains('red-sheet-on'));
   });
 
-  // 赤文字クリックで個別めくり（SVG内も含む）
   document.addEventListener('click', (e) => {
     if (!body.classList.contains('red-sheet-on')) return;
     const rk = e.target.closest('.red-key, .svg-red');
-    if (rk) {
-      rk.classList.toggle('revealed');
-    }
+    if (rk) rk.classList.toggle('revealed');
   });
   resetRevealBtn.addEventListener('click', () => {
     document.querySelectorAll('.red-key.revealed, .svg-red.revealed').forEach(el => el.classList.remove('revealed'));
@@ -1840,34 +1937,98 @@ body.compact-mode .study-table { font-size: 13px; }
   }
   modeBtn.addEventListener('click', () => setCompact(!body.classList.contains('compact-mode')));
 
-  // --- 動かせるリアル赤シート（Pointer Eventsでスマホ・PC両対応） ---
-  function toggleFilm(show) {
-    redFilm.classList.toggle('show', show);
-    filmBtn.classList.toggle('active', show);
+  // --- 本物の光学「赤い下敷き」（multiply + 兄弟バー＆リサイズ完全同期） ---
+  const BAR_H = 36;
+  let filmState = {
+    x: Math.max(16, Math.round((window.innerWidth - Math.min(window.innerWidth - 32, 580)) / 2)),
+    y: 120,
+    w: Math.min(window.innerWidth - 32, 580),
+    h: 220,
+    open: false
+  };
+
+  function syncFilmLayout() {
+    // 画面内に収める
+    filmState.w = Math.max(240, Math.min(filmState.w, window.innerWidth - 12));
+    filmState.h = Math.max(70, Math.min(filmState.h, window.innerHeight - 110));
+    filmState.x = Math.max(4, Math.min(filmState.x, window.innerWidth - filmState.w - 4));
+    filmState.y = Math.max(66, Math.min(filmState.y, window.innerHeight - BAR_H - 40));
+
+    redFilmBar.style.left = filmState.x + 'px';
+    redFilmBar.style.top = filmState.y + 'px';
+    redFilmBar.style.width = filmState.w + 'px';
+
+    redFilm.style.left = filmState.x + 'px';
+    redFilm.style.top = (filmState.y + BAR_H) + 'px';
+    redFilm.style.width = filmState.w + 'px';
+    redFilm.style.height = filmState.h + 'px';
+
+    redFilmResize.style.left = (filmState.x + filmState.w - 28) + 'px';
+    redFilmResize.style.top = (filmState.y + BAR_H + filmState.h - 28) + 'px';
   }
-  filmBtn.addEventListener('click', () => toggleFilm(!redFilm.classList.contains('show')));
+
+  function toggleFilm(show) {
+    filmState.open = show;
+    redFilm.classList.toggle('show', show);
+    redFilmBar.classList.toggle('show', show);
+    redFilmResize.classList.toggle('show', show);
+    filmBtn.classList.toggle('active', show);
+    filmBtn.textContent = show ? '📄 赤い下敷き ON' : '📄 赤い下敷き';
+    if (show) {
+      // 一括マスクがONだと赤枠と重なるので、下敷き単体で楽しめるよう一括マスクをOFFに切替
+      if (body.classList.contains('red-sheet-on')) setRedSheet(false);
+      syncFilmLayout();
+    }
+  }
+  filmBtn.addEventListener('click', () => toggleFilm(!filmState.open));
+  if (heroFilmBtn) heroFilmBtn.addEventListener('click', () => toggleFilm(true));
   filmClose.addEventListener('click', () => toggleFilm(false));
 
-  let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
-  redFilm.addEventListener('pointerdown', (e) => {
-    if (e.target === filmClose) return;
-    // 右下リサイズ領域は除外
-    const rect = redFilm.getBoundingClientRect();
-    if (e.clientX > rect.right - 22 && e.clientY > rect.bottom - 22) return;
-    dragging = true;
-    redFilm.setPointerCapture(e.pointerId);
-    redFilm.style.transform = 'none';
-    redFilm.style.left = rect.left + 'px';
-    redFilm.style.top = rect.top + 'px';
+  // 小・中・大プリセット高さ
+  redFilmBar.querySelectorAll('.film-mini-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      filmState.h = Number(btn.dataset.h);
+      syncFilmLayout();
+    });
+  });
+
+  // ドラッグ移動（シート本体でも操作バーでも移動OK）
+  let dragMode = null, startX = 0, startY = 0, origX = 0, origY = 0, origW = 0, origH = 0;
+  function startDrag(e, mode) {
+    if (e.target.closest('button')) return;
+    dragMode = mode;
+    e.currentTarget.setPointerCapture(e.pointerId);
     startX = e.clientX; startY = e.clientY;
-    origL = rect.left; origT = rect.top;
+    origX = filmState.x; origY = filmState.y;
+    origW = filmState.w; origH = filmState.h;
+  }
+  function onMove(e) {
+    if (!dragMode) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (dragMode === 'move') {
+      filmState.x = origX + dx;
+      filmState.y = origY + dy;
+    } else if (dragMode === 'resize') {
+      filmState.w = origW + dx;
+      filmState.h = origH + dy;
+    }
+    syncFilmLayout();
+  }
+  function endDrag() { dragMode = null; }
+
+  [redFilm, redFilmBar].forEach(el => {
+    el.addEventListener('pointerdown', (e) => startDrag(e, 'move'));
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
   });
-  redFilm.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    redFilm.style.left = (origL + e.clientX - startX) + 'px';
-    redFilm.style.top = (origT + e.clientY - startY) + 'px';
-  });
-  redFilm.addEventListener('pointerup', () => { dragging = false; });
+  redFilmResize.addEventListener('pointerdown', (e) => startDrag(e, 'resize'));
+  redFilmResize.addEventListener('pointermove', onMove);
+  redFilmResize.addEventListener('pointerup', endDrag);
+  redFilmResize.addEventListener('pointercancel', endDrag);
+  window.addEventListener('resize', () => { if (filmState.open) syncFilmLayout(); });
 
   // --- モバイル目次ドロワー ---
   function closeDrawer() { sidebar.classList.remove('open'); backdrop.classList.remove('show'); }
@@ -1904,7 +2065,7 @@ body.compact-mode .study-table { font-size: 13px; }
   });
   searchInput.addEventListener('input', applyFilters);
 
-  // --- 過去問ミニチェック（自動採点＆保存） ---
+  // --- 過去問ミニチェック ---
   let quizState = JSON.parse(localStorage.getItem('reha_quiz_state') || '{}');
   function updateScore() {
     const correctCount = Object.values(quizState).filter(v => v.ok).length;
@@ -1936,7 +2097,6 @@ body.compact-mode .study-table { font-size: 13px; }
       updateScore();
     });
   });
-  // 保存済み解答の復元
   document.querySelectorAll('.quiz-item').forEach(item => {
     const saved = quizState[item.dataset.qid];
     if (saved) renderQuizResult(item, saved.choice);
@@ -1964,7 +2124,6 @@ body.compact-mode .study-table { font-size: 13px; }
   });
   updateChk();
 
-  // 初期状態復元
   if (localStorage.getItem('reha_red_sheet') === '1') setRedSheet(true);
   if (localStorage.getItem('reha_compact_mode') === '1') setCompact(true);
 })();
